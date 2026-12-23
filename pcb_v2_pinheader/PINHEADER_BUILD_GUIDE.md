@@ -72,9 +72,12 @@ Buka peta dua sisi [`preview_pcb_v21_pinheader.png`](./preview_pcb_v21_pinheader
 
 ## 4. Rakit Case v2.1 Pin-Header Edition ([`cad_v2_pinheader/`](../cad_v2_pinheader/))
 
-Print [`agvoice_remote_v21_print_plate.3mf`](../cad_v2_pinheader/exports/agvoice_remote_v21_print_plate.3mf) (7 part, **0 support**):
+Print [`agvoice_remote_v21_print_plate.3mf`](../cad_v2_pinheader/exports/agvoice_remote_v21_print_plate.3mf) (**8 part, 0 support**):
 1. Taruh baterai `PH 603048` di pocket bawah `BottomShell_v21`, keluarkan kabel lewat celah kanan bawah.
 2. **Drop pelindung `BattShield_v21` (`0.8 mm` PLA)** rata di atas baterai (slot kabel di kanan-bawah).
 3. Taruh **PCB v2.1** di atas 5× tiang M2 (sisi tembaga `B.Cu` menghadap BAWAH, ada jarak aman `1.4 mm` dari `BattShield_v21`).
-4. Pasang `INMP441`, `LedDiffuser_v21`, dan 3× tombol (`BtnPTT_v21`, `BtnPin_v21`, `BtnCancel_v21`) ke `TopShell_v21`.
-5. Tutup & kencangkan **5× baut M2 × 12 mm** dari bawah!
+4. **Snap-in langsung semua tombol di atas PCB** *(anti jatuh / geser pas nutup!)*:
+   - Tancepin **`PowerSlider_v21` (merah)** langsung ke atas tuas vertikal `SS12D00` (kantong dalam `2.4 × 2.4 mm`).
+   - Tancepin **`BtnPTT_v21`**, **`BtnPin_v21`**, dan **`BtnCancel_v21`** langsung ke atas 3 plunger tactile switch (kantong `Ø 4.0 × 0.9 mm`, setengah kedalaman plunger!).
+5. Pasang `INMP441` dan `LedDiffuser_v21` ke `TopShell_v21`, lalu **turunkan `TopShell_v21` lurus dari atas** — semua tombol + slider otomatis masuk ke lubangnya masing-masing!
+6. Kencangkan **5× baut M2 × 12 mm** dari bawah!

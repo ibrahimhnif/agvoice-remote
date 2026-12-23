@@ -476,24 +476,6 @@
       }
     },
     {
-      "command": "solid.box",
-      "params": {
-        "corner": [
-          -22.1,
-          31.5,
-          11.5
-        ],
-        "length": 3.2,
-        "width": 10.0,
-        "height": 1.8,
-        "operation": "cut",
-        "name": "LipCutSw",
-        "targets": [
-          "BottomShell_v21"
-        ]
-      }
-    },
-    {
       "command": "appearance.assign",
       "params": {
         "bodies": [
@@ -1193,23 +1175,23 @@
     {
       "command": "sketch.create",
       "params": {
-        "plane": "YZ",
-        "offset": -22.1,
-        "name": "Sk_CutSlideSw_10"
+        "plane": "XY",
+        "offset": 21.3,
+        "name": "Sk_CutTopPowerSlot_10"
       }
     },
     {
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          31.9,
-          11.7
+          -17.6,
+          32.0
         ],
         "p1": [
-          41.1,
-          15.5
+          -13.2,
+          41.0
         ],
-        "radius": 1.85
+        "radius": 1.8
       }
     },
     {
@@ -1219,14 +1201,13 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": "Sk_CutSlideSw_10",
-        "distance": 4.2,
-        "direction": "positive",
+        "sketch": "Sk_CutTopPowerSlot_10",
+        "distance": 2.4,
         "operation": "cut",
+        "name": "CutTopPowerSlot",
         "targets": [
           "TopShell_v21"
-        ],
-        "name": "CutSlideSw"
+        ]
       }
     },
     {
@@ -1327,15 +1308,121 @@
       }
     },
     {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 16.0,
+        "name": "Sk_PwrSliderFlange_12"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -18.4,
+          31.7
+        ],
+        "p1": [
+          -12.4,
+          41.3
+        ],
+        "radius": 1.2
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_PwrSliderFlange_12",
+        "distance": 5.1,
+        "operation": "new",
+        "name": "PwrSliderFlange",
+        "body_name": "PowerSlider_v21"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 20.9,
+        "name": "Sk_PwrSliderNub_13"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -17.2,
+          33.9
+        ],
+        "p1": [
+          -13.6,
+          39.1
+        ],
+        "radius": 1.4
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_PwrSliderNub_13",
+        "distance": 3.5,
+        "operation": "join",
+        "name": "PwrSliderNub",
+        "targets": [
+          "PowerSlider_v21"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -16.6,
+          35.3,
+          15.8
+        ],
+        "length": 2.4,
+        "width": 2.4,
+        "height": 3.4,
+        "operation": "cut",
+        "name": "PwrSliderSocket",
+        "targets": [
+          "PowerSlider_v21"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "PowerSlider_v21"
+        ],
+        "color": "#ef4444",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.48,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
       "command": "solid.cylinder",
       "params": {
         "base": [
           0.5,
           11.5,
-          16.7
+          15.8
         ],
         "diameter": 19.9,
-        "height": 4.3,
+        "height": 5.2,
         "operation": "new",
         "name": "BtnPTT_v21_Base",
         "body_name": "BtnPTT_v21"
@@ -1353,6 +1440,23 @@
         "height": 3.9,
         "operation": "join",
         "name": "BtnPTT_v21_Stem",
+        "targets": [
+          "BtnPTT_v21"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.5,
+          11.5,
+          15.7
+        ],
+        "diameter": 4.0,
+        "height": 1.0,
+        "operation": "cut",
+        "name": "BtnPTT_v21_PlungerSocket",
         "targets": [
           "BtnPTT_v21"
         ]
@@ -1378,10 +1482,10 @@
         "base": [
           -4.0,
           -6.5,
-          16.7
+          15.8
         ],
         "diameter": 12.6,
-        "height": 4.3,
+        "height": 5.2,
         "operation": "new",
         "name": "BtnPin_v21_Base",
         "body_name": "BtnPin_v21"
@@ -1399,6 +1503,23 @@
         "height": 3.9,
         "operation": "join",
         "name": "BtnPin_v21_Stem",
+        "targets": [
+          "BtnPin_v21"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -4.0,
+          -6.5,
+          15.7
+        ],
+        "diameter": 4.0,
+        "height": 1.0,
+        "operation": "cut",
+        "name": "BtnPin_v21_PlungerSocket",
         "targets": [
           "BtnPin_v21"
         ]
@@ -1424,10 +1545,10 @@
         "base": [
           9.2,
           -6.5,
-          16.7
+          15.8
         ],
         "diameter": 12.6,
-        "height": 4.3,
+        "height": 5.2,
         "operation": "new",
         "name": "BtnCancel_v21_Base",
         "body_name": "BtnCancel_v21"
@@ -1445,6 +1566,23 @@
         "height": 3.9,
         "operation": "join",
         "name": "BtnCancel_v21_Stem",
+        "targets": [
+          "BtnCancel_v21"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          9.2,
+          -6.5,
+          15.7
+        ],
+        "diameter": 4.0,
+        "height": 1.0,
+        "operation": "cut",
+        "name": "BtnCancel_v21_PlungerSocket",
         "targets": [
           "BtnCancel_v21"
         ]
@@ -1469,7 +1607,7 @@
       "params": {
         "plane": "XY",
         "offset": 20.4,
-        "name": "Sk_LedFlange_12"
+        "name": "Sk_LedFlange_14"
       }
     },
     {
@@ -1493,7 +1631,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": "Sk_LedFlange_12",
+        "sketch": "Sk_LedFlange_14",
         "distance": 1.2,
         "operation": "new",
         "name": "LedFlange",
@@ -1505,7 +1643,7 @@
       "params": {
         "plane": "XY",
         "offset": 21.4,
-        "name": "Sk_LedBar_13"
+        "name": "Sk_LedBar_15"
       }
     },
     {
@@ -1529,7 +1667,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": "Sk_LedBar_13",
+        "sketch": "Sk_LedBar_15",
         "distance": 1.8,
         "operation": "join",
         "name": "LedBar",
@@ -1557,7 +1695,7 @@
       "params": {
         "plane": "XY",
         "offset": 10.1,
-        "name": "Sk_MockPCB_14"
+        "name": "Sk_MockPCB_16"
       }
     },
     {
@@ -1581,7 +1719,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": "Sk_MockPCB_14",
+        "sketch": "Sk_MockPCB_16",
         "distance": 1.6,
         "operation": "new",
         "name": "MockPCB",
@@ -1607,7 +1745,7 @@
       "params": {
         "plane": "XY",
         "offset": 1.75,
-        "name": "Sk_MockLiPo_15"
+        "name": "Sk_MockLiPo_17"
       }
     },
     {
@@ -1631,7 +1769,7 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": "Sk_MockLiPo_15",
+        "sketch": "Sk_MockLiPo_17",
         "distance": 6.0,
         "operation": "new",
         "name": "MockLiPo",
@@ -1645,6 +1783,195 @@
           "Mock_LiPo_603048"
         ],
         "color": "#eab308",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.48,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -17.15,
+          32.25,
+          11.7
+        ],
+        "length": 3.5,
+        "width": 8.5,
+        "height": 3.5,
+        "operation": "new",
+        "name": "MockSwBody",
+        "body_name": "Mock_SS12D00"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -16.4,
+          35.5,
+          15.2
+        ],
+        "length": 2.0,
+        "width": 2.0,
+        "height": 3.5,
+        "operation": "join",
+        "name": "MockSwKnob",
+        "targets": [
+          "Mock_SS12D00"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Mock_SS12D00"
+        ],
+        "color": "#cbd5e1",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.48,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -2.5,
+          8.5,
+          11.7
+        ],
+        "length": 6.0,
+        "width": 6.0,
+        "height": 3.5,
+        "operation": "new",
+        "name": "MockBtnBody_1",
+        "body_name": "Mock_Tactile_1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.5,
+          11.5,
+          15.2
+        ],
+        "diameter": 3.5,
+        "height": 1.5,
+        "operation": "join",
+        "name": "MockBtnPlung_1",
+        "targets": [
+          "Mock_Tactile_1"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Mock_Tactile_1"
+        ],
+        "color": "#1e293b",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.48,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -7.0,
+          -9.5,
+          11.7
+        ],
+        "length": 6.0,
+        "width": 6.0,
+        "height": 3.5,
+        "operation": "new",
+        "name": "MockBtnBody_2",
+        "body_name": "Mock_Tactile_2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -4.0,
+          -6.5,
+          15.2
+        ],
+        "diameter": 3.5,
+        "height": 1.5,
+        "operation": "join",
+        "name": "MockBtnPlung_2",
+        "targets": [
+          "Mock_Tactile_2"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Mock_Tactile_2"
+        ],
+        "color": "#1e293b",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.48,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          6.2,
+          -9.5,
+          11.7
+        ],
+        "length": 6.0,
+        "width": 6.0,
+        "height": 3.5,
+        "operation": "new",
+        "name": "MockBtnBody_3",
+        "body_name": "Mock_Tactile_3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          9.2,
+          -6.5,
+          15.2
+        ],
+        "diameter": 3.5,
+        "height": 1.5,
+        "operation": "join",
+        "name": "MockBtnPlung_3",
+        "targets": [
+          "Mock_Tactile_3"
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Mock_Tactile_3"
+        ],
+        "color": "#1e293b",
         "pbr": {
           "metallic": 0.0,
           "roughness": 0.48,
@@ -1686,7 +2013,7 @@
       "command": "solid.box",
       "params": {
         "corner": [
-          -18.2,
+          -17.75,
           -55.5,
           14.24
         ],

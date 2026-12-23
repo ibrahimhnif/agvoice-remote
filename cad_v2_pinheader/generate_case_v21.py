@@ -10,14 +10,15 @@ Includes a drop-in 0.8 mm solid PLA Battery Shield (BattShield_v21) separating t
 PH 603048 LiPo battery from trimmed B.Cu solder joints underneath the PCB (zero supports!).
 
 Dimensions: 43.2 x 119.2 x 23.2 mm (18 mm shorter & 2 mm narrower than v1!)
-Parts (7 printable parts, zero supports):
+Parts (8 printable parts, zero supports):
   1. BottomShell_v21  — LiPo bay + 5x M2 standoffs + PCB ledges
   2. BattShield_v21   — Drop-in 0.8 mm solid PLA shield over LiPo (prints flat in 2 min!)
-  3. TopShell_v21     — Pin-header height headroom + all port cutouts + INMP441 collar
-  4. BtnPTT_v21       — Orange PTT cap (sits directly on 6x6x5mm switch plunger)
-  5. BtnPin_v21       — Blue PIN cap
-  6. BtnCancel_v21    — Gray Cancel cap
-  7. LedDiffuser_v21  — RGB light bar diffuser
+  3. TopShell_v21     — Pin-header height headroom + top slider slot + port cutouts + INMP441 collar
+  4. PowerSlider_v21  — Custom snap-on slider cap with 2.4x2.4mm socket for vertical SS12D00 knob!
+  5. BtnPTT_v21       — Orange PTT cap with self-centering Ø4.0x0.9mm tactile plunger socket!
+  6. BtnPin_v21       — Blue PIN cap with self-centering Ø4.0x0.9mm tactile plunger socket!
+  7. BtnCancel_v21    — Gray Cancel cap with self-centering Ø4.0x0.9mm tactile plunger socket!
+  8. LedDiffuser_v21  — RGB light bar diffuser
 """
 
 import json
@@ -87,15 +88,19 @@ PTT_CAP_D = 17.5
 SEC_CAP_D = 10.2
 CAP_CLEAR = 0.40
 CAP_FLANGE_EXTRA = 0.80               # Secondary flange OD = 10.2 + 2*(0.4+0.8) = 12.6mm (0.6mm gap!)
-CAP_BASE_Z = PCB_Z1 + 5.0             # 16.7 mm (sits directly on 6x6x5.0mm tactile switch plunger)
+SW_PLUNGER_TOP_Z = PCB_Z1 + 5.0       # 16.7 mm (top of 6x6x5.0mm tactile switch plunger)
+CAP_SOCKET_DEPTH = 0.90               # Half-depth self-centering pocket over 1.5mm plunger (0.6mm clear above 15.2mm body!)
+CAP_SOCKET_D = 4.00                   # Slip-fit pocket for standard Ø3.5mm tactile switch plunger
+CAP_BASE_Z = SW_PLUNGER_TOP_Z - CAP_SOCKET_DEPTH  # 15.8 mm (bottom rim of button cap)
 CAP_FLANGE_TOP = H - ROOF_T - 0.6     # 21.0 mm (0.6 mm travel below 21.6 mm inner ceiling)
 CAP_TOP_Z = H + 1.5                   # 24.7 mm (+1.5 mm protrusion)
 
 # Port & feature positions (relative to PCB_Z1 = 11.7 mm + HEADER_H = 2.54 mm for pin-header modules!)
 ESP_Y_CTR = +37.0
 ESP_USBC_Z = PCB_Z1 + HEADER_H + 3.2  # 17.44 mm on RIGHT (+X) wall (1.6 PCB + 1.6 USB-C center)
+SW_X_CTR = -15.4                      # Vertical SS12D00 (straight legs, zero bending!) on PCB
 SW_Y_CTR = +36.5
-SW_Z_CTR = PCB_Z1 + 1.9               # 13.60 mm on LEFT (-X) wall (SS12D00 sits direct on PCB, no header)
+SW_KNOB_TOP_Z = PCB_Z1 + 3.5 + 3.5    # 18.7 mm (3.5mm body + 3.5mm vertical slider stem)
 DAC_JACK_Y = -50.5
 DAC_JACK_Z = PCB_Z1 + HEADER_H + 4.1  # 18.34 mm on LEFT (-X) wall (1.6 PCB + 2.5 jack center)
 TP_X_CTR = +9.9
@@ -234,10 +239,7 @@ def build_bottom_shell(b: Builder):
         b.circle_extrude(f"BotCB_{name}", bx, by, M2_CB_D, -0.2, M2_CB_DEPTH + 0.2,
                          operation="cut", targets=["BottomShell_v21"])
 
-    # 7. Lower lip relief notch ONLY for SS12D00 switch (which sits right above SPLIT_Z = 11.7 mm)
-    b.rect_extrude("LipCutSw", -W/2 - 0.5, SW_Y_CTR - 5.0, -INNER_W/2 + 0.5, SW_Y_CTR + 5.0,
-                   SPLIT_Z - 0.2, LIP_H + 0.6, operation="cut", targets=["BottomShell_v21"])
-
+    # 7. Left wall is now 100% solid (SS12D00 mounts straight vertical with top PowerSlider_v21!)
     b.set_color("BottomShell_v21", "#262b33")
 
 
@@ -305,13 +307,14 @@ def build_top_shell(b: Builder):
     b.circle_extrude("ChgLed2", TP_X_CTR - 3.2, -43.5, 1.5, H - ROOF_T - 0.3, ROOF_T + 0.8,
                      operation="cut", targets=["TopShell_v21"])
 
-    # 9. Side & Bottom Port Cutouts (exact Z for 2.54mm male pin headers!)
+    # 9. Side, Bottom & Top Port Cutouts (exact Z for 2.54mm male pin headers!)
     #    a) ESP32-S3 USB-C on RIGHT (+X) wall
     b.slot_cut_yz("CutEspUSBC", W/2 + 0.5, ESP_Y_CTR, ESP_USBC_Z, 10.4, 4.8, WALL + 2.0,
                   targets=["TopShell_v21"], direction="negative")
-    #    b) SS12D00 Slide Power Switch on LEFT (-X) wall
-    b.slot_cut_yz("CutSlideSw", -W/2 - 0.5, SW_Y_CTR, SW_Z_CTR, 9.2, 3.8, WALL + 2.0,
-                  targets=["TopShell_v21"], direction="positive")
+    #    b) Top Power Slider Slot for vertical SS12D00 + custom PowerSlider_v21 cap (4.4 x 9.0 mm rounded slot!)
+    b.rounded_rect_extrude("CutTopPowerSlot",
+                           SW_X_CTR - 2.2, SW_Y_CTR - 4.5, SW_X_CTR + 2.2, SW_Y_CTR + 4.5, 1.8,
+                           H - ROOF_T - 0.3, ROOF_T + 0.8, operation="cut", targets=["TopShell_v21"])
     #    c) GY-PCM5102 3.5mm Audio Jack on LEFT (-X) wall + plug collar recess
     b.circle_extrude("CutJackHole", -W/2 - 0.5, DAC_JACK_Y, 7.6, DAC_JACK_Z, WALL + 2.5,
                      operation="cut", targets=["TopShell_v21"], axis=[1, 0, 0])
@@ -324,14 +327,36 @@ def build_top_shell(b: Builder):
     b.set_color("TopShell_v21", "#313844")
 
 
+def build_power_slider(b: Builder):
+    """Custom snap-on slider cap for vertical SS12D00 (zero leg bending!) with 2.4x2.4mm socket."""
+    # Skirt/flange Z = 16.0 .. 21.1 mm (clears 15.2mm switch body by 0.8mm; 0.5mm under 21.6mm ceiling)
+    # 6.0 mm wide x 9.6 mm long -> covers entire 4.4x9.0mm slot in both ON & OFF positions!
+    b.rounded_rect_extrude("PwrSliderFlange",
+                           SW_X_CTR - 3.0, SW_Y_CTR - 4.8, SW_X_CTR + 3.0, SW_Y_CTR + 4.8, 1.2,
+                           16.0, 21.1 - 16.0, operation="new", body_name="PowerSlider_v21")
+    # Top thumb nub Z = 20.9 .. 24.4 mm (+1.2 mm above TopShell Z = 23.2; 3.6 x 5.2 mm -> +/-1.9mm slide travel!)
+    b.rounded_rect_extrude("PwrSliderNub",
+                           SW_X_CTR - 1.8, SW_Y_CTR - 2.6, SW_X_CTR + 1.8, SW_Y_CTR + 2.6, 1.4,
+                           20.9, 24.4 - 20.9, operation="join", targets=["PowerSlider_v21"])
+    # Bottom self-centering socket pocket (2.4 x 2.4 mm, Z = 15.8 .. 19.2 mm -> 3.2mm deep over 2.0x2.0mm SS12D00 knob!)
+    b.rect_extrude("PwrSliderSocket",
+                   SW_X_CTR - 1.2, SW_Y_CTR - 1.2, SW_X_CTR + 1.2, SW_Y_CTR + 1.2,
+                   15.8, 19.2 - 15.8, operation="cut", targets=["PowerSlider_v21"])
+    b.set_color("PowerSlider_v21", "#ef4444")
+
+
 def build_button_cap(b: Builder, name: str, cx: float, cy: float, cap_d: float, color: str):
-    """Support-free flat-bottom tactile button cap reaching from Z=16.7 (switch) up to Z=24.7!"""
+    """Support-free tactile button cap with half-depth (0.9mm) Ø4.0mm self-centering socket over Ø3.5mm switch plunger!"""
     flange_d = cap_d + 2 * (CAP_CLEAR + CAP_FLANGE_EXTRA)
     b.circle_extrude(f"{name}_Base", cx, cy, flange_d, CAP_BASE_Z, CAP_FLANGE_TOP - CAP_BASE_Z,
                      operation="new", body_name=name)
     b.circle_extrude(f"{name}_Stem", cx, cy, cap_d, CAP_FLANGE_TOP - 0.2,
                      CAP_TOP_Z - (CAP_FLANGE_TOP - 0.2),
                      operation="join", targets=[name])
+    # Centered Ø4.0 mm x 0.9 mm deep blind socket at bottom (sits onto Ø3.5x1.5mm tactile switch plunger -> never slips!)
+    b.circle_extrude(f"{name}_PlungerSocket", cx, cy, CAP_SOCKET_D,
+                     CAP_BASE_Z - 0.1, CAP_SOCKET_DEPTH + 0.1,
+                     operation="cut", targets=[name])
     b.set_color(name, color)
 
 
@@ -347,6 +372,7 @@ def build_printable_parts(b: Builder):
     build_bottom_shell(b)
     build_battery_shield(b)
     build_top_shell(b)
+    build_power_slider(b)
     build_button_cap(b, "BtnPTT_v21",    BTN_PTT[0],    BTN_PTT[1],    PTT_CAP_D, "#f97316")
     build_button_cap(b, "BtnPin_v21",    BTN_PIN[0],    BTN_PIN[1],    SEC_CAP_D, "#3b82f6")
     build_button_cap(b, "BtnCancel_v21", BTN_CANCEL[0], BTN_CANCEL[1], SEC_CAP_D, "#94a3b8")
@@ -362,12 +388,25 @@ def add_internal_mockups(b: Builder):
     b.rounded_rect_extrude("MockLiPo", -15.0, -21.5, +15.0, +25.5, 1.5, FLOOR_T + 0.15, 6.0,
                            operation="new", body_name="Mock_LiPo_603048")
     b.set_color("Mock_LiPo_603048", "#eab308")
+    # Vertical SS12D00 body + knob
+    b.rect_extrude("MockSwBody", SW_X_CTR - 1.75, SW_Y_CTR - 4.25, SW_X_CTR + 1.75, SW_Y_CTR + 4.25,
+                   PCB_Z1, 3.5, operation="new", body_name="Mock_SS12D00")
+    b.rect_extrude("MockSwKnob", SW_X_CTR - 1.0, SW_Y_CTR - 1.0, SW_X_CTR + 1.0, SW_Y_CTR + 1.0,
+                   PCB_Z1 + 3.5, 3.5, operation="join", targets=["Mock_SS12D00"])
+    b.set_color("Mock_SS12D00", "#cbd5e1")
+    # 3x 6x6x5mm Tactile switches (body 3.5mm + Ø3.5x1.5mm plunger -> nests cleanly inside cap sockets!)
+    for idx, (bx, by) in enumerate([BTN_PTT, BTN_PIN, BTN_CANCEL], 1):
+        b.rect_extrude(f"MockBtnBody_{idx}", bx - 3.0, by - 3.0, bx + 3.0, by + 3.0,
+                       PCB_Z1, 3.5, operation="new", body_name=f"Mock_Tactile_{idx}")
+        b.circle_extrude(f"MockBtnPlung_{idx}", bx, by, 3.5,
+                         PCB_Z1 + 3.5, 1.5, operation="join", targets=[f"Mock_Tactile_{idx}"])
+        b.set_color(f"Mock_Tactile_{idx}", "#1e293b")
     # ESP32-S3 Super Mini ON 2.54mm male pin headers
     b.rect_extrude("MockESP32", 4.6 - 11.25, 37.0 - 9.0, 4.6 + 11.25, 37.0 + 9.0,
                    PCB_Z1 + HEADER_H, 4.8, operation="new", body_name="Mock_ESP32S3")
     b.set_color("Mock_ESP32S3", "#059669")
     # GY-PCM5102 ON 2.54mm male pin headers (total 6.6mm above header)
-    b.rect_extrude("MockDAC", -18.2, -55.5, -1.2, -23.5,
+    b.rect_extrude("MockDAC", -17.75, -55.5, -0.75, -23.5,
                    PCB_Z1 + HEADER_H, 6.6, operation="new", body_name="Mock_PCM5102")
     b.set_color("Mock_PCM5102", "#7c3aed")
     # TP4056 ON 2.54mm male pin headers
@@ -401,9 +440,9 @@ def main():
     sc_json.write_text(json.dumps({"commands": b.cmds}, indent=2))
     run_cmd(["solidcraft-cli", "run", str(sc_json), "--save", str(sc_path), "--out", str(step_path), "--quality", "fine"])
 
-    # Export print-ready 3MF (all 7 parts laid flat on print faces!) + individual STLs
+    # Export print-ready 3MF (all 8 parts laid flat on print faces!) + individual STLs
     parts = [
-        "BottomShell_v21", "BattShield_v21", "TopShell_v21",
+        "BottomShell_v21", "BattShield_v21", "TopShell_v21", "PowerSlider_v21",
         "BtnPTT_v21", "BtnPin_v21", "BtnCancel_v21", "LedDiffuser_v21",
     ]
     export_cmds = [
@@ -461,10 +500,17 @@ def main():
         "solidcraft-cli", "snapshot", "--in", str(asm_sc),
         "--out", str(RENDERS / "03_v21_section_x0.png"),
         "--width", "1200", "--height", "700",
-        "--section", "x=0",
+        "--section", "x=0.5",
         "--view", "right", "--no-grid", "--no-axes", "--quality", "fine",
     ])
-    print(f"\nPIN-HEADER CASE v2.1 DONE: {W:.1f} x {L:.1f} x {H:.1f} mm (7 support-free parts + PLA Battery Shield!)")
+    run_cmd([
+        "solidcraft-cli", "snapshot", "--in", str(asm_sc),
+        "--out", str(RENDERS / "04_v21_section_slider.png"),
+        "--width", "1200", "--height", "700",
+        "--section", "x=-15.4",
+        "--view", "right", "--no-grid", "--no-axes", "--quality", "fine",
+    ])
+    print(f"\nPIN-HEADER CASE v2.1 DONE: {W:.1f} x {L:.1f} x {H:.1f} mm (8 support-free parts + PowerSlider + self-centering button sockets!)")
 
 
 if __name__ == "__main__":
