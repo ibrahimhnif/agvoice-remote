@@ -1175,23 +1175,23 @@
     {
       "command": "sketch.create",
       "params": {
-        "plane": "XY",
-        "offset": 21.3,
-        "name": "Sk_CutTopPowerSlot_10"
+        "plane": "YZ",
+        "offset": -22.1,
+        "name": "Sk_CutSlideSw_10"
       }
     },
     {
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          -17.6,
-          32.0
+          32.0,
+          15.6
         ],
         "p1": [
-          -13.2,
-          41.0
+          41.0,
+          19.8
         ],
-        "radius": 1.8
+        "radius": 2.05
       }
     },
     {
@@ -1201,13 +1201,14 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": "Sk_CutTopPowerSlot_10",
-        "distance": 2.4,
+        "sketch": "Sk_CutSlideSw_10",
+        "distance": 4.2,
+        "direction": "positive",
         "operation": "cut",
-        "name": "CutTopPowerSlot",
         "targets": [
           "TopShell_v21"
-        ]
+        ],
+        "name": "CutSlideSw"
       }
     },
     {
@@ -1312,21 +1313,21 @@
       "params": {
         "plane": "XY",
         "offset": 16.0,
-        "name": "Sk_PwrSliderFlange_12"
+        "name": "Sk_PwrSliderInner_12"
       }
     },
     {
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          -18.4,
+          -19.2,
           31.7
         ],
         "p1": [
-          -12.4,
+          -13.0,
           41.3
         ],
-        "radius": 1.2
+        "radius": 1.0
       }
     },
     {
@@ -1336,10 +1337,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": "Sk_PwrSliderFlange_12",
-        "distance": 5.1,
+        "sketch": "Sk_PwrSliderInner_12",
+        "distance": 3.8,
         "operation": "new",
-        "name": "PwrSliderFlange",
+        "name": "PwrSliderInner",
         "body_name": "PowerSlider_v21"
       }
     },
@@ -1347,22 +1348,22 @@
       "command": "sketch.create",
       "params": {
         "plane": "XY",
-        "offset": 20.9,
-        "name": "Sk_PwrSliderNub_13"
+        "offset": 16.0,
+        "name": "Sk_PwrSliderTab_13"
       }
     },
     {
       "command": "sketch.rectangle.rounded",
       "params": {
         "p0": [
-          -17.2,
-          33.9
+          -22.8,
+          34.1
         ],
         "p1": [
-          -13.6,
-          39.1
+          -18.8,
+          38.9
         ],
-        "radius": 1.4
+        "radius": 1.1
       }
     },
     {
@@ -1372,10 +1373,10 @@
     {
       "command": "solid.extrude",
       "params": {
-        "sketch": "Sk_PwrSliderNub_13",
-        "distance": 3.5,
+        "sketch": "Sk_PwrSliderTab_13",
+        "distance": 3.4,
         "operation": "join",
-        "name": "PwrSliderNub",
+        "name": "PwrSliderTab",
         "targets": [
           "PowerSlider_v21"
         ]
@@ -1391,7 +1392,7 @@
         ],
         "length": 2.4,
         "width": 2.4,
-        "height": 3.4,
+        "height": 3.2,
         "operation": "cut",
         "name": "PwrSliderSocket",
         "targets": [

@@ -13,8 +13,8 @@ Dimensions: 43.2 x 119.2 x 23.2 mm (18 mm shorter & 2 mm narrower than v1!)
 Parts (8 printable parts, zero supports):
   1. BottomShell_v21  — LiPo bay + 5x M2 standoffs + PCB ledges
   2. BattShield_v21   — Drop-in 0.8 mm solid PLA shield over LiPo (prints flat in 2 min!)
-  3. TopShell_v21     — Pin-header height headroom + top slider slot + port cutouts + INMP441 collar
-  4. PowerSlider_v21  — Custom snap-on slider cap with 2.4x2.4mm socket for vertical SS12D00 knob!
+  3. TopShell_v21     — Pin-header height headroom + side slider slot + port cutouts + INMP441 collar
+  4. PowerSlider_v21  — Custom L-shaped side-actuated slider cap (2.4x2.4mm socket onto vertical SS12D00, pokes out LEFT wall!)
   5. BtnPTT_v21       — Orange PTT cap with self-centering Ø4.0x0.9mm tactile plunger socket!
   6. BtnPin_v21       — Blue PIN cap with self-centering Ø4.0x0.9mm tactile plunger socket!
   7. BtnCancel_v21    — Gray Cancel cap with self-centering Ø4.0x0.9mm tactile plunger socket!
@@ -307,14 +307,14 @@ def build_top_shell(b: Builder):
     b.circle_extrude("ChgLed2", TP_X_CTR - 3.2, -43.5, 1.5, H - ROOF_T - 0.3, ROOF_T + 0.8,
                      operation="cut", targets=["TopShell_v21"])
 
-    # 9. Side, Bottom & Top Port Cutouts (exact Z for 2.54mm male pin headers!)
+    # 9. Side & Bottom Port Cutouts (exact Z for 2.54mm male pin headers!)
     #    a) ESP32-S3 USB-C on RIGHT (+X) wall
     b.slot_cut_yz("CutEspUSBC", W/2 + 0.5, ESP_Y_CTR, ESP_USBC_Z, 10.4, 4.8, WALL + 2.0,
                   targets=["TopShell_v21"], direction="negative")
-    #    b) Top Power Slider Slot for vertical SS12D00 + custom PowerSlider_v21 cap (4.4 x 9.0 mm rounded slot!)
-    b.rounded_rect_extrude("CutTopPowerSlot",
-                           SW_X_CTR - 2.2, SW_Y_CTR - 4.5, SW_X_CTR + 2.2, SW_Y_CTR + 4.5, 1.8,
-                           H - ROOF_T - 0.3, ROOF_T + 0.8, operation="cut", targets=["TopShell_v21"])
+    #    b) LEFT (-X) Side Wall Power Slider Slot for vertical SS12D00 + L-shaped PowerSlider_v21!
+    #       Slot Y: 36.5 ± 4.5 (9.0 mm long), Z: 17.7 ± 2.1 (4.2 mm tall -> 0.4 mm clearance around 3.4 mm tab)
+    b.slot_cut_yz("CutSlideSw", -W/2 - 0.5, SW_Y_CTR, 17.7, 9.0, 4.2, WALL + 2.0,
+                  targets=["TopShell_v21"], direction="positive")
     #    c) GY-PCM5102 3.5mm Audio Jack on LEFT (-X) wall + plug collar recess
     b.circle_extrude("CutJackHole", -W/2 - 0.5, DAC_JACK_Y, 7.6, DAC_JACK_Z, WALL + 2.5,
                      operation="cut", targets=["TopShell_v21"], axis=[1, 0, 0])
@@ -328,20 +328,22 @@ def build_top_shell(b: Builder):
 
 
 def build_power_slider(b: Builder):
-    """Custom snap-on slider cap for vertical SS12D00 (zero leg bending!) with 2.4x2.4mm socket."""
-    # Skirt/flange Z = 16.0 .. 21.1 mm (clears 15.2mm switch body by 0.8mm; 0.5mm under 21.6mm ceiling)
-    # 6.0 mm wide x 9.6 mm long -> covers entire 4.4x9.0mm slot in both ON & OFF positions!
-    b.rounded_rect_extrude("PwrSliderFlange",
-                           SW_X_CTR - 3.0, SW_Y_CTR - 4.8, SW_X_CTR + 3.0, SW_Y_CTR + 4.8, 1.2,
-                           16.0, 21.1 - 16.0, operation="new", body_name="PowerSlider_v21")
-    # Top thumb nub Z = 20.9 .. 24.4 mm (+1.2 mm above TopShell Z = 23.2; 3.6 x 5.2 mm -> +/-1.9mm slide travel!)
-    b.rounded_rect_extrude("PwrSliderNub",
-                           SW_X_CTR - 1.8, SW_Y_CTR - 2.6, SW_X_CTR + 1.8, SW_Y_CTR + 2.6, 1.4,
-                           20.9, 24.4 - 20.9, operation="join", targets=["PowerSlider_v21"])
-    # Bottom self-centering socket pocket (2.4 x 2.4 mm, Z = 15.8 .. 19.2 mm -> 3.2mm deep over 2.0x2.0mm SS12D00 knob!)
+    """Support-free L-shaped side-actuated slider cap: slips straight onto vertical SS12D00 knob,
+    protrudes +1.2 mm out the LEFT (-X) side wall! Flat bottom at Z=16.0mm -> prints with ZERO supports."""
+    # 1. Inner socket & dust-shield block (X: -19.2 .. -13.0, Y: 36.5 ± 4.8, Z: 16.0 .. 19.8 mm)
+    #    Covers the entire 9.0mm side slot in both ON & OFF positions!
+    b.rounded_rect_extrude("PwrSliderInner",
+                           -19.2, SW_Y_CTR - 4.8, -13.0, SW_Y_CTR + 4.8, 1.0,
+                           16.0, 19.8 - 16.0, operation="new", body_name="PowerSlider_v21")
+    # 2. Side thumb tab poking +1.2mm past outer LEFT wall X=-21.6 (X: -22.8 .. -18.8, Y: 36.5 ± 2.4, Z: 16.0 .. 19.4)
+    #    Flush bottom at Z=16.0mm -> 100% support-free flat print!
+    b.rounded_rect_extrude("PwrSliderTab",
+                           -W/2 - 1.2, SW_Y_CTR - 2.4, -18.8, SW_Y_CTR + 2.4, 1.1,
+                           16.0, 19.4 - 16.0, operation="join", targets=["PowerSlider_v21"])
+    # 3. Bottom self-centering socket pocket (2.4 x 2.4 mm, Z: 15.8 .. 19.0 mm -> 3.0mm deep over vertical SS12D00 knob!)
     b.rect_extrude("PwrSliderSocket",
                    SW_X_CTR - 1.2, SW_Y_CTR - 1.2, SW_X_CTR + 1.2, SW_Y_CTR + 1.2,
-                   15.8, 19.2 - 15.8, operation="cut", targets=["PowerSlider_v21"])
+                   15.8, 19.0 - 15.8, operation="cut", targets=["PowerSlider_v21"])
     b.set_color("PowerSlider_v21", "#ef4444")
 
 
@@ -507,8 +509,8 @@ def main():
         "solidcraft-cli", "snapshot", "--in", str(asm_sc),
         "--out", str(RENDERS / "04_v21_section_slider.png"),
         "--width", "1200", "--height", "700",
-        "--section", "x=-15.4",
-        "--view", "right", "--no-grid", "--no-axes", "--quality", "fine",
+        "--section", "y=36.5",
+        "--view", "front", "--no-grid", "--no-axes", "--quality", "fine",
     ])
     print(f"\nPIN-HEADER CASE v2.1 DONE: {W:.1f} x {L:.1f} x {H:.1f} mm (8 support-free parts + PowerSlider + self-centering button sockets!)")
 
