@@ -86,13 +86,14 @@ BTN_CANCEL = (+9.2,  -6.5)
 
 PTT_CAP_D = 17.5
 SEC_CAP_D = 10.2
-CAP_CLEAR = 0.40
-CAP_FLANGE_EXTRA = 0.80               # Secondary flange OD = 10.2 + 2*(0.4+0.8) = 12.6mm (0.6mm gap!)
+CAP_CLEAR = 0.22                      # Tight anti-wobble FDM radial clearance (0.44mm diametral -> smooth, zero ojleg!)
+CAP_FLANGE_EXTRA = 0.98               # Secondary flange OD = 10.2 + 2*(0.22+0.98) = 12.6mm (0.6mm gap between Pin & Cancel!)
 SW_PLUNGER_TOP_Z = PCB_Z1 + 5.0       # 16.7 mm (top of 6x6x5.0mm tactile switch plunger)
 CAP_SOCKET_DEPTH = 0.90               # Half-depth self-centering pocket over 1.5mm plunger (0.6mm clear above 15.2mm body!)
-CAP_SOCKET_D = 4.00                   # Slip-fit pocket for standard Ø3.5mm tactile switch plunger
+CAP_SOCKET_D = 3.75                   # Precision slip-fit pocket for Ø3.5mm tactile switch plunger (0.125mm/side -> zero wobble!)
 CAP_BASE_Z = SW_PLUNGER_TOP_Z - CAP_SOCKET_DEPTH  # 15.8 mm (bottom rim of button cap)
-CAP_FLANGE_TOP = H - ROOF_T - 0.6     # 21.0 mm (0.6 mm travel below 21.6 mm inner ceiling)
+BTN_COLLAR_H = 1.20                   # 1.2mm internal guide collar under roof -> 2.8mm total cylindrical guide length (anti-tilt!)
+CAP_FLANGE_TOP = H - ROOF_T - BTN_COLLAR_H - 0.20  # 20.2 mm (0.20mm crisp vertical stop under 20.4mm guide collar -> zero Z-rattle!)
 CAP_TOP_Z = H + 1.5                   # 24.7 mm (+1.5 mm protrusion)
 
 # Port & feature positions (relative to PCB_Z1 = 11.7 mm + HEADER_H = 2.54 mm for pin-header modules!)
@@ -289,13 +290,21 @@ def build_top_shell(b: Builder):
         b.circle_extrude(f"MicGrille_{k}", MIC_X + 3.0 * math.cos(ang), MIC_Y + 3.0 * math.sin(ang), 1.3,
                          H - ROOF_T - 0.3, ROOF_T + 0.8, operation="cut", targets=["TopShell_v21"])
 
-    # 6. 3x Button Holes
-    b.circle_extrude("HolePTT", BTN_PTT[0], BTN_PTT[1], PTT_CAP_D + 2 * CAP_CLEAR,
-                     H - ROOF_T - 0.3, ROOF_T + 0.8, operation="cut", targets=["TopShell_v21"])
-    b.circle_extrude("HolePin", BTN_PIN[0], BTN_PIN[1], SEC_CAP_D + 2 * CAP_CLEAR,
-                     H - ROOF_T - 0.3, ROOF_T + 0.8, operation="cut", targets=["TopShell_v21"])
-    b.circle_extrude("HoleCancel", BTN_CANCEL[0], BTN_CANCEL[1], SEC_CAP_D + 2 * CAP_CLEAR,
-                     H - ROOF_T - 0.3, ROOF_T + 0.8, operation="cut", targets=["TopShell_v21"])
+    # 6. 3x Button Holes WITH 1.2 mm internal anti-tilt guide collars (2.8 mm total stem guidance -> ZERO wobble!)
+    for bname, (bx, by), cap_d in [("PTT", BTN_PTT, PTT_CAP_D), ("Pin", BTN_PIN, SEC_CAP_D), ("Cancel", BTN_CANCEL, SEC_CAP_D)]:
+        hole_d = cap_d + 2 * CAP_CLEAR
+        collar_od = hole_d + 2.0
+        b.circle_extrude(f"Collar_{bname}", bx, by, collar_od,
+                         H - ROOF_T - BTN_COLLAR_H, BTN_COLLAR_H + 0.3,
+                         operation="join", targets=["TopShell_v21"])
+        b.circle_extrude(f"Hole{bname}", bx, by, hole_d,
+                         H - ROOF_T - BTN_COLLAR_H - 0.3, ROOF_T + BTN_COLLAR_H + 0.8,
+                         operation="cut", targets=["TopShell_v21"])
+
+    # 6b. Precision backstop guide rail behind PowerSlider_v21 (prevents inward rocking/wobble when pushed!)
+    #     Sits at X = -12.85 .. -11.45, Y = 30.5 .. 42.5, Z = 16.0 .. 21.6 mm (6+ mm clear of ESP32!)
+    b.rect_extrude("PwrSliderBackstop", -12.85, 30.5, -11.45, 42.5,
+                   16.0, (H - ROOF_T) - 16.0 + 0.3, operation="join", targets=["TopShell_v21"])
 
     # 7. RGB LED Diffuser Bar Slot
     b.rounded_rect_extrude("LedSlot", LED_X - 7.2, LED_Y - 1.3, LED_X + 7.2, LED_Y + 1.3, 1.1,
@@ -312,8 +321,8 @@ def build_top_shell(b: Builder):
     b.slot_cut_yz("CutEspUSBC", W/2 + 0.5, ESP_Y_CTR, ESP_USBC_Z, 10.4, 4.8, WALL + 2.0,
                   targets=["TopShell_v21"], direction="negative")
     #    b) LEFT (-X) Side Wall Power Slider Slot for vertical SS12D00 + L-shaped PowerSlider_v21!
-    #       Slot Y: 36.5 ± 4.5 (9.0 mm long), Z: 17.7 ± 2.1 (4.2 mm tall -> 0.4 mm clearance around 3.4 mm tab)
-    b.slot_cut_yz("CutSlideSw", -W/2 - 0.5, SW_Y_CTR, 17.7, 9.0, 4.2, WALL + 2.0,
+    #       Slot Y: 36.5 ± 4.2 (8.4 mm long -> exact ±1.7mm throw around 5.0mm tab), Z: 17.8 ± 2.0 (4.0 mm tall -> 0.20mm gap top/bot!)
+    b.slot_cut_yz("CutSlideSw", -W/2 - 0.5, SW_Y_CTR, 17.8, 8.4, 4.0, WALL + 2.0,
                   targets=["TopShell_v21"], direction="positive")
     #    c) GY-PCM5102 3.5mm Audio Jack on LEFT (-X) wall + plug collar recess
     b.circle_extrude("CutJackHole", -W/2 - 0.5, DAC_JACK_Y, 7.6, DAC_JACK_Z, WALL + 2.5,
@@ -328,21 +337,21 @@ def build_top_shell(b: Builder):
 
 
 def build_power_slider(b: Builder):
-    """Support-free L-shaped side-actuated slider cap: slips straight onto vertical SS12D00 knob,
-    protrudes +1.2 mm out the LEFT (-X) side wall! Flat bottom at Z=16.0mm -> prints with ZERO supports."""
-    # 1. Inner socket & dust-shield block (X: -19.2 .. -13.0, Y: 36.5 ± 4.8, Z: 16.0 .. 19.8 mm)
-    #    Covers the entire 9.0mm side slot in both ON & OFF positions!
+    """Precision 4-side-guided L-shaped side-actuated slider cap: ZERO wobble / ojleg!
+    Slips onto vertical SS12D00 knob (2.25x2.25mm socket), guided by left wall, backstop rib, and ceiling."""
+    # 1. Inner socket & 4-side-guided carriage (X: -19.25 .. -13.00 -> 0.15mm gap to left wall & backstop rib!,
+    #    Y: 36.5 ± 4.8, Z: 16.0 .. 21.4 mm -> 0.20mm under 21.6mm ceiling = zero vertical tilt!)
     b.rounded_rect_extrude("PwrSliderInner",
-                           -19.2, SW_Y_CTR - 4.8, -13.0, SW_Y_CTR + 4.8, 1.0,
-                           16.0, 19.8 - 16.0, operation="new", body_name="PowerSlider_v21")
-    # 2. Side thumb tab poking +1.2mm past outer LEFT wall X=-21.6 (X: -22.8 .. -18.8, Y: 36.5 ± 2.4, Z: 16.0 .. 19.4)
-    #    Flush bottom at Z=16.0mm -> 100% support-free flat print!
+                           -19.25, SW_Y_CTR - 4.8, -13.00, SW_Y_CTR + 4.8, 0.9,
+                           16.0, 21.4 - 16.0, operation="new", body_name="PowerSlider_v21")
+    # 2. Side thumb tab poking +1.2mm past outer LEFT wall X=-21.6 (X: -22.8 .. -18.8, Y: 36.5 ± 2.5, Z: 16.0 .. 19.6)
+    #    Flush bottom at Z=16.0mm -> 100% support-free flat print! 0.20mm Z-clearance inside 4.0mm slot!
     b.rounded_rect_extrude("PwrSliderTab",
-                           -W/2 - 1.2, SW_Y_CTR - 2.4, -18.8, SW_Y_CTR + 2.4, 1.1,
-                           16.0, 19.4 - 16.0, operation="join", targets=["PowerSlider_v21"])
-    # 3. Bottom self-centering socket pocket (2.4 x 2.4 mm, Z: 15.8 .. 19.0 mm -> 3.0mm deep over vertical SS12D00 knob!)
+                           -W/2 - 1.2, SW_Y_CTR - 2.5, -18.8, SW_Y_CTR + 2.5, 1.1,
+                           16.0, 19.6 - 16.0, operation="join", targets=["PowerSlider_v21"])
+    # 3. Precision self-centering socket pocket (2.25 x 2.25 mm, Z: 15.8 .. 19.0 mm -> 0.125mm/side fit on 2.0x2.0mm knob!)
     b.rect_extrude("PwrSliderSocket",
-                   SW_X_CTR - 1.2, SW_Y_CTR - 1.2, SW_X_CTR + 1.2, SW_Y_CTR + 1.2,
+                   SW_X_CTR - 1.125, SW_Y_CTR - 1.125, SW_X_CTR + 1.125, SW_Y_CTR + 1.125,
                    15.8, 19.0 - 15.8, operation="cut", targets=["PowerSlider_v21"])
     b.set_color("PowerSlider_v21", "#ef4444")
 
@@ -510,7 +519,13 @@ def main():
         "--out", str(RENDERS / "04_v21_section_slider.png"),
         "--width", "1200", "--height", "700",
         "--section", "y=36.5",
-        "--view", "front", "--no-grid", "--no-axes", "--quality", "fine",
+        "--view", "back", "--no-grid", "--no-axes", "--quality", "fine",
+    ])
+    run_cmd([
+        "solidcraft-cli", "snapshot", "--in", str(sc_path),
+        "--out", str(RENDERS / "05_v21_left_side.png"),
+        "--width", "1200", "--height", "900",
+        "--view", "left", "--no-grid", "--no-axes", "--quality", "fine",
     ])
     print(f"\nPIN-HEADER CASE v2.1 DONE: {W:.1f} x {L:.1f} x {H:.1f} mm (8 support-free parts + PowerSlider + self-centering button sockets!)")
 
