@@ -9,37 +9,34 @@
 <polyline points="193.6,184.1 193.6,125.2" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="235.0,728.6 235.0,686.8" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="265.2,728.6 265.2,686.8" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="162.2,732.2 162.2,768.8" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="165.5,732.2 165.5,768.8" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="67.9,224.3 83.8,224.3 96.7,226.0" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="67.9,224.3 85.2,199.4 85.2,172.8" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="111.1,141.8 111.1,172.8 111.1,192.2 107.5,204.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="142.8,204.4 248.5,204.4 248.5,184.1" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="207.6,728.6 207.6,656.6 182.4,638.6 182.4,626.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="53.2,626.4 53.2,242.6 67.9,242.6" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="96.7,257.7 107.5,277.9" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="142.8,264.9 285.1,264.9 285.1,293.9" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="67.9,224.3 81.6,199.4 81.6,172.8 86.6,172.8" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="112.6,141.8 112.6,172.8 112.6,208.8 248.5,208.8 248.5,184.1" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="207.6,728.6 207.6,862.5 52.4,862.5 52.4,242.6 67.9,242.6" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.7,257.7 112.6,257.7 285.1,257.7 285.1,293.9" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="285.1,293.9 282.5,312.4 282.5,375.8 282.5,408.2" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="96.7,257.7 79.4,280.8 64.7,293.0 64.7,669.6 63.2,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="138.8,184.1 125.5,184.1 125.5,296.6 76.6,296.6 76.6,653.7" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="136.4,653.7 136.4,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="138.8,293.9 138.8,314.6 87.4,314.6 87.4,665.2 99.8,674.6 99.8,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="157.1,293.9 157.1,326.8 97.4,326.8 97.4,648.0 118.1,667.4 118.1,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="175.3,293.9 175.3,354.2 159.0,375.8 159.0,406.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="159.0,406.4 205.8,406.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="193.6,293.9 193.6,347.0 225.6,368.6 225.6,485.2 173.4,509.0 173.4,536.0" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="96.7,257.7 79.4,276.4 66.5,293.0 66.5,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="138.8,293.9 138.8,316.8 81.6,316.8 81.6,658.0 103.1,671.0 103.1,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="157.1,293.9 157.1,329.7 93.8,329.7 93.8,648.0 121.3,665.2 121.3,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="175.3,293.9 175.3,342.7 105.4,342.7 105.4,636.4 139.6,658.0 139.6,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="193.6,293.9 193.6,355.6 129.8,379.4 129.8,516.2 126.6,523.4 126.6,536.0" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="126.6,536.0 173.4,536.0" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="211.9,293.9 211.9,338.4 237.8,360.0 237.8,494.6 221.6,512.6 221.6,536.0" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="211.9,293.9 211.9,368.6 205.8,386.6 205.8,406.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="159.0,406.4 205.8,406.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="230.2,293.9 230.2,375.8 237.8,386.6 237.8,498.2 221.6,516.2 221.6,536.0" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="221.6,536.0 268.4,536.0" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="248.5,293.9 248.5,329.0" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="295.1,329.0 296.9,312.4 296.9,152.6 211.9,152.6 211.9,125.2" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="85.2,141.8 85.2,105.1 138.8,105.1 138.8,125.2" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="86.6,141.8 86.6,105.1 138.8,105.1 138.8,125.2" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="138.8,105.1 290.4,105.1 307.0,121.6 307.0,568.4 307.0,728.6 292.6,728.6" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="266.8,293.9 266.8,357.8 256.6,375.8 256.6,408.2" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="256.6,408.2 256.6,455.0 289.7,483.8 289.7,568.4 268.4,568.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="289.7,568.4 307.0,568.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="159.0,438.8 205.8,438.8" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="159.0,438.8 159.0,475.2 109.7,475.2 109.7,568.4 126.6,568.4 173.4,568.4 189.6,568.4 221.6,568.4 268.4,568.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="173.4,568.4 173.4,599.0 154.7,612.0 154.7,685.4 154.7,705.6 81.5,705.6 81.5,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="205.8,438.8 197.5,458.6 197.5,568.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="126.6,568.4 173.4,568.4 197.5,568.4 221.6,568.4 268.4,568.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="173.4,568.4 173.4,599.0 157.9,612.0 157.9,685.4 157.9,705.6 84.8,705.6 84.8,685.4" fill="none" stroke="#475569" stroke-opacity="0.35" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="130.9" y="174.2" width="162.0" height="129.6" rx="4" fill="#1d6f42" fill-opacity="0.22" stroke="#1d6f42" stroke-width="1.6"/>
 <text x="211.9" y="243.0" fill="#f1f5f9" font-family="Menlo,monospace" font-size="9.5" font-weight="bold" text-anchor="middle">ESP32-S3 Super Mini (Pin Header, USB-C -&gt;)</text>
 <rect x="128.4" y="112.3" width="95.0" height="25.9" rx="4" fill="#2b6cb0" fill-opacity="0.22" stroke="#2b6cb0" stroke-width="1.6"/>
@@ -52,20 +49,12 @@
 <text x="150.0" y="556.2" fill="#f1f5f9" font-family="Menlo,monospace" font-size="9.5" font-weight="bold" text-anchor="middle">PIN (Blue)</text>
 <rect x="221.3" y="528.4" width="47.5" height="47.5" rx="4" fill="#718096" fill-opacity="0.22" stroke="#718096" stroke-width="1.6"/>
 <text x="245.0" y="556.2" fill="#f1f5f9" font-family="Menlo,monospace" font-size="9.5" font-weight="bold" text-anchor="middle">CNCL (Gray)</text>
-<rect x="47.8" y="674.6" width="122.4" height="230.4" rx="4" fill="#6b46c1" fill-opacity="0.22" stroke="#6b46c1" stroke-width="1.6"/>
-<text x="109.0" y="793.8" fill="#f1f5f9" font-family="Menlo,monospace" font-size="9.5" font-weight="bold" text-anchor="middle">GY-PCM5102 (Pin Header, &lt;- 3.5mm)</text>
+<rect x="51.0" y="674.6" width="122.4" height="230.4" rx="4" fill="#6b46c1" fill-opacity="0.22" stroke="#6b46c1" stroke-width="1.6"/>
+<text x="112.2" y="793.8" fill="#f1f5f9" font-family="Menlo,monospace" font-size="9.5" font-weight="bold" text-anchor="middle">GY-PCM5102 (Pin Header, &lt;- 3.5mm)</text>
 <rect x="188.2" y="717.8" width="123.8" height="187.2" rx="4" fill="#2c5282" fill-opacity="0.22" stroke="#2c5282" stroke-width="1.6"/>
 <text x="250.1" y="815.4" fill="#f1f5f9" font-family="Menlo,monospace" font-size="9.5" font-weight="bold" text-anchor="middle">TP4056 USB-C (v)</text>
-<line x1="107.5" y1="277.9" x2="142.8" y2="264.9" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
-<text x="125.2" y="265.4" fill="#fef08a" font-family="Menlo,monospace" font-size="9" font-weight="bold" text-anchor="middle">J1 (5V)</text>
-<line x1="107.5" y1="204.4" x2="142.8" y2="204.4" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
-<text x="125.2" y="198.4" fill="#fef08a" font-family="Menlo,monospace" font-size="9" font-weight="bold" text-anchor="middle">J2 (BATT_ADC)</text>
 <line x1="248.5" y1="329.0" x2="295.1" y2="329.0" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
-<text x="271.8" y="323.0" fill="#fef08a" font-family="Menlo,monospace" font-size="9" font-weight="bold" text-anchor="middle">J3 (3V3)</text>
-<line x1="53.2" y1="626.4" x2="182.4" y2="626.4" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
-<text x="117.8" y="620.4" fill="#fef08a" font-family="Menlo,monospace" font-size="9" font-weight="bold" text-anchor="middle">J4 (OUT_P)</text>
-<line x1="76.6" y1="653.7" x2="136.4" y2="653.7" stroke="#fde047" stroke-width="3.2" stroke-linecap="round"/>
-<text x="106.5" y="647.7" fill="#fef08a" font-family="Menlo,monospace" font-size="9" font-weight="bold" text-anchor="middle">J5 (DAC_BCK)</text>
+<text x="271.8" y="323.0" fill="#fef08a" font-family="Menlo,monospace" font-size="9" font-weight="bold" text-anchor="middle">J1 (3V3)</text>
 <circle cx="138.8" cy="184.1" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
 <circle cx="138.8" cy="184.1" r="3.2" fill="#0f172a"/>
 <text x="138.8" y="186.6" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">GPIO7</text>
@@ -180,30 +169,30 @@
 <circle cx="268.4" cy="568.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
 <circle cx="268.4" cy="568.4" r="3.2" fill="#0f172a"/>
 <text x="268.4" y="570.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">G</text>
-<circle cx="63.2" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="63.2" cy="685.4" r="3.2" fill="#0f172a"/>
-<text x="63.2" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">VIN</text>
-<circle cx="81.5" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="81.5" cy="685.4" r="3.2" fill="#0f172a"/>
-<text x="81.5" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">GND</text>
-<circle cx="99.8" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="99.8" cy="685.4" r="3.2" fill="#0f172a"/>
-<text x="99.8" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">LCK</text>
-<circle cx="118.1" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="118.1" cy="685.4" r="3.2" fill="#0f172a"/>
-<text x="118.1" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">DIN</text>
-<circle cx="136.4" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="136.4" cy="685.4" r="3.2" fill="#0f172a"/>
-<text x="136.4" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">BCK</text>
-<circle cx="154.7" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="154.7" cy="685.4" r="3.2" fill="#0f172a"/>
-<text x="154.7" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">SCK</text>
-<circle cx="162.2" cy="732.2" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="162.2" cy="732.2" r="3.2" fill="#0f172a"/>
-<text x="162.2" y="734.7" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">XSMT</text>
-<circle cx="162.2" cy="768.8" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="162.2" cy="768.8" r="3.2" fill="#0f172a"/>
-<text x="162.2" y="771.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">A3V3</text>
+<circle cx="66.5" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="66.5" cy="685.4" r="3.2" fill="#0f172a"/>
+<text x="66.5" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">VIN</text>
+<circle cx="84.8" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="84.8" cy="685.4" r="3.2" fill="#0f172a"/>
+<text x="84.8" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">GND</text>
+<circle cx="103.1" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="103.1" cy="685.4" r="3.2" fill="#0f172a"/>
+<text x="103.1" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">LCK</text>
+<circle cx="121.3" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="121.3" cy="685.4" r="3.2" fill="#0f172a"/>
+<text x="121.3" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">DIN</text>
+<circle cx="139.6" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="139.6" cy="685.4" r="3.2" fill="#0f172a"/>
+<text x="139.6" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">BCK</text>
+<circle cx="157.9" cy="685.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="157.9" cy="685.4" r="3.2" fill="#0f172a"/>
+<text x="157.9" y="687.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">SCK</text>
+<circle cx="165.5" cy="732.2" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="165.5" cy="732.2" r="3.2" fill="#0f172a"/>
+<text x="165.5" y="734.7" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">XSMT</text>
+<circle cx="165.5" cy="768.8" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="165.5" cy="768.8" r="3.2" fill="#0f172a"/>
+<text x="165.5" y="771.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">A3V3</text>
 <circle cx="207.6" cy="728.6" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
 <circle cx="207.6" cy="728.6" r="3.2" fill="#0f172a"/>
 <text x="207.6" y="731.1" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">OUT+</text>
@@ -222,36 +211,12 @@
 <circle cx="265.2" cy="686.8" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
 <circle cx="265.2" cy="686.8" r="3.2" fill="#0f172a"/>
 <text x="265.2" y="689.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">BAT-</text>
-<circle cx="107.5" cy="277.9" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="107.5" cy="277.9" r="3.2" fill="#0f172a"/>
-<text x="107.5" y="280.4" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J1.1</text>
-<circle cx="142.8" cy="264.9" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="142.8" cy="264.9" r="3.2" fill="#0f172a"/>
-<text x="142.8" y="267.4" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J1.2</text>
-<circle cx="107.5" cy="204.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="107.5" cy="204.4" r="3.2" fill="#0f172a"/>
-<text x="107.5" y="206.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J2.1</text>
-<circle cx="142.8" cy="204.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="142.8" cy="204.4" r="3.2" fill="#0f172a"/>
-<text x="142.8" y="206.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J2.2</text>
 <circle cx="248.5" cy="329.0" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
 <circle cx="248.5" cy="329.0" r="3.2" fill="#0f172a"/>
-<text x="248.5" y="331.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J3.1</text>
+<text x="248.5" y="331.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J1.1</text>
 <circle cx="295.1" cy="329.0" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
 <circle cx="295.1" cy="329.0" r="3.2" fill="#0f172a"/>
-<text x="295.1" y="331.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J3.2</text>
-<circle cx="53.2" cy="626.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="53.2" cy="626.4" r="3.2" fill="#0f172a"/>
-<text x="53.2" y="628.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J4.1</text>
-<circle cx="182.4" cy="626.4" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="182.4" cy="626.4" r="3.2" fill="#0f172a"/>
-<text x="182.4" y="628.9" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J4.2</text>
-<circle cx="76.6" cy="653.7" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="76.6" cy="653.7" r="3.2" fill="#0f172a"/>
-<text x="76.6" y="656.2" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J5.1</text>
-<circle cx="136.4" cy="653.7" r="5.8" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
-<circle cx="136.4" cy="653.7" r="3.2" fill="#0f172a"/>
-<text x="136.4" y="656.2" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J5.2</text>
+<text x="295.1" y="331.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J1.2</text>
 <circle cx="63.6" cy="120.2" r="7.9" fill="#0f172a" stroke="#f87171" stroke-width="1.5"/>
 <text x="63.6" y="138.1" fill="#fca5a5" font-family="Menlo,monospace" font-size="7.5" text-anchor="middle">MH_TL</text>
 <circle cx="285.4" cy="122.4" r="7.9" fill="#0f172a" stroke="#f87171" stroke-width="1.5"/>
@@ -267,10 +232,10 @@
 <text x="524.4" y="347.0" fill="#fde047" font-family="Menlo,monospace" font-size="8.5" text-anchor="middle">PLA SHIELD + LiPo 603048 BELOW</text>
 <rect x="595.7" y="220.3" width="21.6" height="43.2" rx="3" fill="#c53030" fill-opacity="0.28" stroke="#c53030" stroke-width="1.6"/>
 <text x="606.5" y="244.9" fill="#fff" font-family="Menlo,monospace" font-size="8" font-weight="bold" text-anchor="middle">D1</text>
-<rect x="587.0" y="164.8" width="36.0" height="15.8" rx="3" fill="#b7791f" fill-opacity="0.28" stroke="#b7791f" stroke-width="1.6"/>
-<text x="605.0" y="175.8" fill="#fff" font-family="Menlo,monospace" font-size="8" font-weight="bold" text-anchor="middle">R1</text>
-<rect x="587.0" y="133.9" width="36.0" height="15.8" rx="3" fill="#b7791f" fill-opacity="0.28" stroke="#b7791f" stroke-width="1.6"/>
-<text x="605.0" y="144.8" fill="#fff" font-family="Menlo,monospace" font-size="8" font-weight="bold" text-anchor="middle">R2</text>
+<rect x="585.6" y="164.8" width="36.0" height="15.8" rx="3" fill="#b7791f" fill-opacity="0.28" stroke="#b7791f" stroke-width="1.6"/>
+<text x="603.6" y="175.8" fill="#fff" font-family="Menlo,monospace" font-size="8" font-weight="bold" text-anchor="middle">R1</text>
+<rect x="585.6" y="133.9" width="36.0" height="15.8" rx="3" fill="#b7791f" fill-opacity="0.28" stroke="#b7791f" stroke-width="1.6"/>
+<text x="603.6" y="144.8" fill="#fff" font-family="Menlo,monospace" font-size="8" font-weight="bold" text-anchor="middle">R2</text>
 <rect x="415.7" y="400.3" width="36.0" height="15.8" rx="3" fill="#d69e2e" fill-opacity="0.28" stroke="#d69e2e" stroke-width="1.6"/>
 <text x="433.7" y="411.2" fill="#fff" font-family="Menlo,monospace" font-size="8" font-weight="bold" text-anchor="middle">C1</text>
 <polyline points="546.1,184.1 546.1,125.2" fill="none" stroke="#63b3ed" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
@@ -278,37 +243,34 @@
 <polyline points="509.6,184.1 509.6,125.2" fill="none" stroke="#90cdf4" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="468.2,728.6 468.2,686.8" fill="none" stroke="#fc8181" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="438.0,728.6 438.0,686.8" fill="none" stroke="#a0aec0" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="541.0,732.2 541.0,768.8" fill="none" stroke="#fbd38d" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="537.7,732.2 537.7,768.8" fill="none" stroke="#fbd38d" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="635.3,224.3 619.4,224.3 606.5,226.0" fill="none" stroke="#ed8936" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="635.3,224.3 618.0,199.4 618.0,172.8" fill="none" stroke="#ed8936" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="592.1,141.8 592.1,172.8 592.1,192.2 595.7,204.4" fill="none" stroke="#f6ad55" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="560.4,204.4 454.7,204.4 454.7,184.1" fill="none" stroke="#f6ad55" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="495.6,728.6 495.6,656.6 520.8,638.6 520.8,626.4" fill="none" stroke="#ecc94b" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="650.0,626.4 650.0,242.6 635.3,242.6" fill="none" stroke="#ecc94b" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="606.5,257.7 595.7,277.9" fill="none" stroke="#f56565" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="560.4,264.9 418.1,264.9 418.1,293.9" fill="none" stroke="#f56565" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="635.3,224.3 621.6,199.4 621.6,172.8 616.6,172.8" fill="none" stroke="#ed8936" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="590.6,141.8 590.6,172.8 590.6,208.8 454.7,208.8 454.7,184.1" fill="none" stroke="#f6ad55" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="495.6,728.6 495.6,862.5 650.8,862.5 650.8,242.6 635.3,242.6" fill="none" stroke="#ecc94b" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="606.5,257.7 590.6,257.7 418.1,257.7 418.1,293.9" fill="none" stroke="#f56565" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="418.1,293.9 420.7,312.4 420.7,375.8 420.7,408.2" fill="none" stroke="#f56565" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="606.5,257.7 623.8,280.8 638.5,293.0 638.5,669.6 640.0,685.4" fill="none" stroke="#f56565" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="564.4,184.1 577.7,184.1 577.7,296.6 626.6,296.6 626.6,653.7" fill="none" stroke="#b794f4" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="566.8,653.7 566.8,685.4" fill="none" stroke="#b794f4" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="564.4,293.9 564.4,314.6 615.8,314.6 615.8,665.2 603.4,674.6 603.4,685.4" fill="none" stroke="#d6bcfa" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="546.1,293.9 546.1,326.8 605.8,326.8 605.8,648.0 585.1,667.4 585.1,685.4" fill="none" stroke="#9f7aea" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="527.9,293.9 527.9,354.2 544.2,375.8 544.2,406.4" fill="none" stroke="#f6ad55" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="544.2,406.4 497.4,406.4" fill="none" stroke="#f6ad55" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="509.6,293.9 509.6,347.0 477.6,368.6 477.6,485.2 529.8,509.0 529.8,536.0" fill="none" stroke="#63b3ed" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="606.5,257.7 623.8,276.4 636.7,293.0 636.7,685.4" fill="none" stroke="#f56565" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="564.4,293.9 564.4,316.8 621.6,316.8 621.6,658.0 600.1,671.0 600.1,685.4" fill="none" stroke="#d6bcfa" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="546.1,293.9 546.1,329.7 609.4,329.7 609.4,648.0 581.9,665.2 581.9,685.4" fill="none" stroke="#9f7aea" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="527.9,293.9 527.9,342.7 597.8,342.7 597.8,636.4 563.6,658.0 563.6,685.4" fill="none" stroke="#b794f4" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="509.6,293.9 509.6,355.6 573.4,379.4 573.4,516.2 576.6,523.4 576.6,536.0" fill="none" stroke="#63b3ed" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="576.6,536.0 529.8,536.0" fill="none" stroke="#63b3ed" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="491.3,293.9 491.3,338.4 465.4,360.0 465.4,494.6 481.6,512.6 481.6,536.0" fill="none" stroke="#cbd5e0" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="491.3,293.9 491.3,368.6 497.4,386.6 497.4,406.4" fill="none" stroke="#f6ad55" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="544.2,406.4 497.4,406.4" fill="none" stroke="#f6ad55" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="473.0,293.9 473.0,375.8 465.4,386.6 465.4,498.2 481.6,516.2 481.6,536.0" fill="none" stroke="#cbd5e0" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="481.6,536.0 434.8,536.0" fill="none" stroke="#cbd5e0" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="454.7,293.9 454.7,329.0" fill="none" stroke="#ed64a6" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="408.1,329.0 406.3,312.4 406.3,152.6 491.3,152.6 491.3,125.2" fill="none" stroke="#ed64a6" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="618.0,141.8 618.0,105.1 564.4,105.1 564.4,125.2" fill="none" stroke="#48bb78" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="616.6,141.8 616.6,105.1 564.4,105.1 564.4,125.2" fill="none" stroke="#48bb78" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="564.4,105.1 412.8,105.1 396.2,121.6 396.2,568.4 396.2,728.6 410.6,728.6" fill="none" stroke="#48bb78" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="436.4,293.9 436.4,357.8 446.6,375.8 446.6,408.2" fill="none" stroke="#48bb78" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="446.6,408.2 446.6,455.0 413.5,483.8 413.5,568.4 434.8,568.4" fill="none" stroke="#48bb78" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="413.5,568.4 396.2,568.4" fill="none" stroke="#48bb78" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="544.2,438.8 497.4,438.8" fill="none" stroke="#48bb78" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="544.2,438.8 544.2,475.2 593.5,475.2 593.5,568.4 576.6,568.4 529.8,568.4 513.6,568.4 481.6,568.4 434.8,568.4" fill="none" stroke="#48bb78" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="529.8,568.4 529.8,599.0 548.5,612.0 548.5,685.4 548.5,705.6 621.7,705.6 621.7,685.4" fill="none" stroke="#48bb78" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="497.4,438.8 505.7,458.6 505.7,568.4" fill="none" stroke="#48bb78" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="576.6,568.4 529.8,568.4 505.7,568.4 481.6,568.4 434.8,568.4" fill="none" stroke="#48bb78" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="529.8,568.4 529.8,599.0 545.3,612.0 545.3,685.4 545.3,705.6 618.4,705.6 618.4,685.4" fill="none" stroke="#48bb78" stroke-width="6.1" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="558.3" y="175.1" width="12.2" height="18.0" rx="6.1" ry="6.1" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
 <circle cx="564.4" cy="184.1" r="3.6" fill="#0f172a"/>
 <text x="564.4" y="186.6" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">GPIO7</text>
@@ -391,14 +353,14 @@
 <text x="606.5" y="228.5" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">A</text>
 <rect x="598.9" y="250.5" width="15.1" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
 <text x="606.5" y="260.2" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">K</text>
-<rect x="611.5" y="165.6" width="13.0" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<text x="618.0" y="175.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">R1.1</text>
-<rect x="585.6" y="165.6" width="13.0" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<text x="592.1" y="175.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">R1.2</text>
-<rect x="611.5" y="134.6" width="13.0" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<text x="618.0" y="144.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">R2.1</text>
-<rect x="585.6" y="134.6" width="13.0" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<text x="592.1" y="144.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">R2.2</text>
+<rect x="610.1" y="165.6" width="13.0" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<text x="616.6" y="175.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">R1.1</text>
+<rect x="584.2" y="165.6" width="13.0" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<text x="590.6" y="175.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">R1.2</text>
+<rect x="610.1" y="134.6" width="13.0" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<text x="616.6" y="144.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">R2.1</text>
+<rect x="584.2" y="134.6" width="13.0" height="14.4" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<text x="590.6" y="144.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">R2.2</text>
 <rect x="440.2" y="400.3" width="13.0" height="15.8" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
 <text x="446.6" y="410.7" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">-</text>
 <rect x="414.2" y="400.3" width="13.0" height="15.8" rx="2.0" ry="2.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
@@ -439,30 +401,30 @@
 <rect x="426.8" y="560.5" width="15.8" height="15.8" rx="7.9" ry="7.9" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
 <circle cx="434.8" cy="568.4" r="3.6" fill="#0f172a"/>
 <text x="434.8" y="570.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">G</text>
-<rect x="633.8" y="676.4" width="12.2" height="18.0" rx="6.1" ry="6.1" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="640.0" cy="685.4" r="3.6" fill="#0f172a"/>
-<text x="640.0" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">VIN</text>
-<rect x="615.6" y="676.4" width="12.2" height="18.0" rx="6.1" ry="6.1" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="621.7" cy="685.4" r="3.6" fill="#0f172a"/>
-<text x="621.7" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">GND</text>
-<rect x="597.3" y="676.4" width="12.2" height="18.0" rx="6.1" ry="6.1" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="603.4" cy="685.4" r="3.6" fill="#0f172a"/>
-<text x="603.4" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">LCK</text>
-<rect x="579.0" y="676.4" width="12.2" height="18.0" rx="6.1" ry="6.1" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="585.1" cy="685.4" r="3.6" fill="#0f172a"/>
-<text x="585.1" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">DIN</text>
-<rect x="560.7" y="676.4" width="12.2" height="18.0" rx="6.1" ry="6.1" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="566.8" cy="685.4" r="3.6" fill="#0f172a"/>
-<text x="566.8" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">BCK</text>
-<rect x="542.4" y="676.4" width="12.2" height="18.0" rx="6.1" ry="6.1" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="548.5" cy="685.4" r="3.6" fill="#0f172a"/>
-<text x="548.5" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">SCK</text>
-<rect x="533.9" y="725.2" width="14.0" height="14.0" rx="7.0" ry="7.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="541.0" cy="732.2" r="3.6" fill="#0f172a"/>
-<text x="541.0" y="734.7" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">XSMT</text>
-<rect x="533.9" y="761.8" width="14.0" height="14.0" rx="7.0" ry="7.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="541.0" cy="768.8" r="3.6" fill="#0f172a"/>
-<text x="541.0" y="771.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">A3V3</text>
+<rect x="631.0" y="676.6" width="11.5" height="17.6" rx="5.8" ry="5.8" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<circle cx="636.7" cy="685.4" r="3.6" fill="#0f172a"/>
+<text x="636.7" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">VIN</text>
+<rect x="612.7" y="676.6" width="11.5" height="17.6" rx="5.8" ry="5.8" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<circle cx="618.4" cy="685.4" r="3.6" fill="#0f172a"/>
+<text x="618.4" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">GND</text>
+<rect x="594.4" y="676.6" width="11.5" height="17.6" rx="5.8" ry="5.8" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<circle cx="600.1" cy="685.4" r="3.6" fill="#0f172a"/>
+<text x="600.1" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">LCK</text>
+<rect x="576.1" y="676.6" width="11.5" height="17.6" rx="5.8" ry="5.8" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<circle cx="581.9" cy="685.4" r="3.6" fill="#0f172a"/>
+<text x="581.9" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">DIN</text>
+<rect x="557.8" y="676.6" width="11.5" height="17.6" rx="5.8" ry="5.8" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<circle cx="563.6" cy="685.4" r="3.6" fill="#0f172a"/>
+<text x="563.6" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">BCK</text>
+<rect x="539.5" y="676.6" width="11.5" height="17.6" rx="5.8" ry="5.8" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<circle cx="545.3" cy="685.4" r="3.6" fill="#0f172a"/>
+<text x="545.3" y="687.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">SCK</text>
+<rect x="530.7" y="725.2" width="14.0" height="14.0" rx="7.0" ry="7.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<circle cx="537.7" cy="732.2" r="3.6" fill="#0f172a"/>
+<text x="537.7" y="734.7" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">XSMT</text>
+<rect x="530.7" y="761.8" width="14.0" height="14.0" rx="7.0" ry="7.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
+<circle cx="537.7" cy="768.8" r="3.6" fill="#0f172a"/>
+<text x="537.7" y="771.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">A3V3</text>
 <rect x="487.1" y="719.1" width="16.9" height="19.1" rx="8.5" ry="8.5" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
 <circle cx="495.6" cy="728.6" r="3.6" fill="#0f172a"/>
 <text x="495.6" y="731.1" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">OUT+</text>
@@ -481,36 +443,12 @@
 <rect x="428.6" y="677.5" width="18.7" height="18.7" rx="9.4" ry="9.4" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
 <circle cx="438.0" cy="686.8" r="3.6" fill="#0f172a"/>
 <text x="438.0" y="689.3" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">BAT-</text>
-<rect x="589.0" y="270.9" width="13.3" height="14.0" rx="6.7" ry="6.7" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="595.7" cy="277.9" r="3.6" fill="#0f172a"/>
-<text x="595.7" y="280.4" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J1.1</text>
-<rect x="553.7" y="257.9" width="13.3" height="14.0" rx="6.7" ry="6.7" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="560.4" cy="264.9" r="3.6" fill="#0f172a"/>
-<text x="560.4" y="267.4" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J1.2</text>
-<rect x="589.0" y="197.4" width="13.3" height="14.0" rx="6.7" ry="6.7" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="595.7" cy="204.4" r="3.6" fill="#0f172a"/>
-<text x="595.7" y="206.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J2.1</text>
-<rect x="553.7" y="197.4" width="13.3" height="14.0" rx="6.7" ry="6.7" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="560.4" cy="204.4" r="3.6" fill="#0f172a"/>
-<text x="560.4" y="206.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J2.2</text>
 <rect x="447.7" y="321.6" width="14.0" height="14.8" rx="7.0" ry="7.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
 <circle cx="454.7" cy="329.0" r="3.6" fill="#0f172a"/>
-<text x="454.7" y="331.5" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J3.1</text>
+<text x="454.7" y="331.5" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J1.1</text>
 <rect x="402.5" y="321.4" width="11.2" height="15.1" rx="5.6" ry="5.6" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
 <circle cx="408.1" cy="329.0" r="3.6" fill="#0f172a"/>
-<text x="408.1" y="331.5" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J3.2</text>
-<rect x="644.5" y="618.4" width="11.2" height="15.8" rx="5.6" ry="5.6" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="650.0" cy="626.4" r="3.6" fill="#0f172a"/>
-<text x="650.0" y="628.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J4.1</text>
-<rect x="513.8" y="618.4" width="14.0" height="15.8" rx="7.0" ry="7.0" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="520.8" cy="626.4" r="3.6" fill="#0f172a"/>
-<text x="520.8" y="628.9" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J4.2</text>
-<rect x="621.2" y="646.7" width="10.8" height="14.0" rx="5.4" ry="5.4" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="626.6" cy="653.7" r="3.6" fill="#0f172a"/>
-<text x="626.6" y="656.2" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J5.1</text>
-<rect x="560.5" y="646.7" width="12.6" height="14.0" rx="6.3" ry="6.3" fill="#d97706" stroke="#fef08a" stroke-width="1.0"/>
-<circle cx="566.8" cy="653.7" r="3.6" fill="#0f172a"/>
-<text x="566.8" y="656.2" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J5.2</text>
+<text x="408.1" y="331.5" fill="#fff" font-family="Menlo,monospace" font-size="6.8" font-weight="bold" text-anchor="middle">J1.2</text>
 <circle cx="639.6" cy="120.2" r="7.9" fill="#0f172a" stroke="#f87171" stroke-width="1.5"/>
 <circle cx="417.8" cy="122.4" r="7.9" fill="#0f172a" stroke="#f87171" stroke-width="1.5"/>
 <circle cx="639.6" cy="177.8" r="7.9" fill="#0f172a" stroke="#f87171" stroke-width="1.5"/>
@@ -530,21 +468,21 @@
 <text x="689.2" y="347.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• TOP = bare FR4 (0 short risk, NO Kapton needed!)</text>
 <text x="689.2" y="366.0" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• Plug ESP32 / DAC / TP4056 via 2.54mm pin headers</text>
 <text x="689.2" y="384.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• Snap 3x 6x6x5mm tactile switches straight in!</text>
-<text x="689.2" y="403.0" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• Poke 5x wire jumpers J1-J5 from bare TOP side</text>
-<text x="689.2" y="421.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• Flip board -&gt; solder ALL pins on BOTTOM B.Cu!</text>
-<text x="689.2" y="440.0" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• Snip pins flush -&gt; Case v2.1 has 0.8mm PLA</text>
-<text x="689.2" y="458.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">  shield protecting LiPo 603048 underneath!</text>
-<text x="689.2" y="493.5" fill="#38bdf8" font-family="Menlo,monospace" font-size="12" font-weight="bold">SOLDERING ORDER (8 MIN BUILD)</text>
-<text x="689.2" y="514.0" fill="#fca5a5" font-family="Menlo,monospace" font-size="10" font-weight="bold">1. Solder D1 (SS14) on B.Cu (line K faces DOWN!)</text>
-<text x="689.2" y="532.5" fill="#cbd5e1" font-family="Menlo,monospace" font-size="9.8">   + optional R1/R2 (10K) &amp; C1 (10uF) on B.Cu</text>
-<text x="689.2" y="550.8" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">2. Poke 5x wire jumpers J1-J5 from TOP -&gt; solder BOT</text>
-<text x="689.2" y="569.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">3. Snap 3x tactile switches &amp; SS12D00 -&gt; solder BOT</text>
-<text x="689.2" y="587.8" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">4. Insert pin headers for U1, U2, U3, J_MIC -&gt;</text>
-<text x="689.2" y="606.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">   solder bottom, drop modules on top, solder top!</text>
-<text x="689.2" y="624.8" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">5. Snip all bottom pin tips flush with flush cutter</text>
-<text x="689.2" y="643.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">6. Poke LiPo +/- wires into BAT+/BAT- -&gt; solder BOT</text>
-<text x="689.2" y="661.8" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">7. Connect 5 short wires J_MIC -&gt; INMP441 in lid</text>
-<text x="689.2" y="696.8" fill="#a78bfa" font-family="Menlo,monospace" font-size="11.5" font-weight="bold">AUTO-BRIDGED ON PCB (ZERO EXTRA WIRES)</text>
-<text x="689.2" y="716.8" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• GY-PCM5102 SCK -&gt; GND routed on B.Cu</text>
-<text x="689.2" y="735.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• GY-PCM5102 XSMT &lt;-&gt; A3V3 routed (use 2 pins!)</text>
+<text x="689.2" y="403.0" fill="#fde047" font-family="Menlo,monospace" font-size="10.5" font-weight="bold">• ONLY 1 TINY 6.5mm WIRE JUMPER (J1: 3V3)!!</text>
+<text x="689.2" y="422.0" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• Flip board -&gt; solder ALL pins on BOTTOM B.Cu!</text>
+<text x="689.2" y="440.5" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• Snip pins flush -&gt; Case v2.1 has 0.8mm PLA</text>
+<text x="689.2" y="459.0" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">  shield protecting LiPo 603048 underneath!</text>
+<text x="689.2" y="494.0" fill="#38bdf8" font-family="Menlo,monospace" font-size="12" font-weight="bold">SOLDERING ORDER (6 MIN BUILD)</text>
+<text x="689.2" y="514.5" fill="#fca5a5" font-family="Menlo,monospace" font-size="10" font-weight="bold">1. Solder D1 (SS14) on B.Cu (line K faces DOWN!)</text>
+<text x="689.2" y="533.0" fill="#cbd5e1" font-family="Menlo,monospace" font-size="9.8">   + optional R1/R2 (10K) &amp; C1 (10uF) on B.Cu</text>
+<text x="689.2" y="551.3" fill="#fde047" font-family="Menlo,monospace" font-size="10" font-weight="bold">2. Poke ONLY 1 wire jumper J1 (3V3) -&gt; solder BOT</text>
+<text x="689.2" y="569.8" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">3. Snap 3x tactile switches &amp; SS12D00 -&gt; solder BOT</text>
+<text x="689.2" y="588.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">4. Insert pin headers for U1, U2, U3, J_MIC -&gt;</text>
+<text x="689.2" y="606.8" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">   solder bottom, drop modules on top, solder top!</text>
+<text x="689.2" y="625.3" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">5. Snip all bottom pin tips flush with flush cutter</text>
+<text x="689.2" y="643.8" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">6. Poke LiPo +/- wires into BAT+/BAT- -&gt; solder BOT</text>
+<text x="689.2" y="662.3" fill="#4ade80" font-family="Menlo,monospace" font-size="9.8" font-weight="bold">7. Flash: pio run -e esp32s3_v21_pinheader -t upload</text>
+<text x="689.2" y="697.1" fill="#a78bfa" font-family="Menlo,monospace" font-size="11.5" font-weight="bold">AUTO-BRIDGED ON PCB (ZERO EXTRA WIRES)</text>
+<text x="689.2" y="717.1" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• GY-PCM5102 SCK -&gt; GND routed on B.Cu</text>
+<text x="689.2" y="735.6" fill="#e2e8f0" font-family="Menlo,monospace" font-size="10">• GY-PCM5102 XSMT &lt;-&gt; A3V3 routed (use 2 pins!)</text>
 </svg>

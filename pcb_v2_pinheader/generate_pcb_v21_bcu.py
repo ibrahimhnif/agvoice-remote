@@ -134,7 +134,7 @@ ESP_CX, ESP_CY = 4.6, 37.0
 ESP_TOP_Y = ESP_CY + 7.62   # +44.62
 ESP_BOT_Y = ESP_CY - 7.62   # +29.38
 esp_top_pins = [
-    ("GPIO7",  "DAC_BCK"),
+    ("GPIO7",  "NC_7"),
     ("GPIO6",  "MIC_SD"),
     ("GPIO5",  "MIC_WS"),
     ("GPIO4",  "MIC_SCK"),
@@ -147,10 +147,10 @@ esp_top_pins = [
 esp_bot_pins = [
     ("GPIO8",  "DAC_LCK"),
     ("GPIO9",  "DAC_DIN"),
-    ("GPIO10", "BTN_PTT"),
+    ("GPIO10", "DAC_BCK"),
     ("GPIO11", "BTN_PIN"),
-    ("GPIO12", "BTN_CANCEL"),
-    ("GPIO13", "NC_13"),
+    ("GPIO12", "BTN_PTT"),
+    ("GPIO13", "BTN_CANCEL"),
     ("3V3",    "3V3"),
     ("GND",    "GND"),
     ("5V",     "5V"),
@@ -192,12 +192,12 @@ add_pad("D1", "A", "VBAT_SW", D1_X, D1_Y + 2.2, 2.1, 2.0, shape="rect", drill=0.
 add_pad("D1", "K", "5V",      D1_X, D1_Y - 2.2, 2.1, 2.0, shape="rect", drill=0.0, label="K")
 
 # 5. R1 & R2: Optional 10K/10K Battery Divider (SMD on B.Cu bottom copper, upper-left OUTSIDE battery zone)
-R1_X, R1_Y = -11.2, 46.2
+R1_X, R1_Y = -11.0, 46.2
 modules.append(ModuleBox("R1", "10K (BOT)", R1_X - 2.5, R1_Y - 1.1, R1_X + 2.5, R1_Y + 1.1, "#b7791f", "BOT"))
 add_pad("R1", "1", "VBAT_SW",  R1_X - 1.8, R1_Y, 1.8, 2.0, shape="rect", drill=0.0, label="R1.1")
 add_pad("R1", "2", "BATT_ADC", R1_X + 1.8, R1_Y, 1.8, 2.0, shape="rect", drill=0.0, label="R1.2")
 
-R2_X, R2_Y = -11.2, 50.5
+R2_X, R2_Y = -11.0, 50.5
 modules.append(ModuleBox("R2", "10K (BOT)", R2_X - 2.5, R2_Y - 1.1, R2_X + 2.5, R2_Y + 1.1, "#b7791f", "BOT"))
 add_pad("R2", "1", "GND",      R2_X - 1.8, R2_Y, 1.8, 2.0, shape="rect", drill=0.0, label="R2.1")
 add_pad("R2", "2", "BATT_ADC", R2_X + 1.8, R2_Y, 1.8, 2.0, shape="rect", drill=0.0, label="R2.2")
@@ -223,6 +223,7 @@ add_tactile_th("BTN2", "PIN (Blue)",   "BTN_PIN",    -4.0,  -6.5, "#3182ce")
 add_tactile_th("BTN3", "CNCL (Gray)",  "BTN_CANCEL", +9.2,  -6.5, "#718096")
 
 # 8. U2: GY-PCM5102 Aliot Purple DAC on standard 2.54mm male pin headers (3.5mm jack facing LEFT -X)
+# Shifted +0.45mm right so OUT_P routes cleanly up the far-left edge around the bottom (ELIMINATES 18mm OUT_P jumper!)
 DAC_Y_HDR = -25.0
 dac_pins = [
     ("VIN", "5V"),
@@ -232,13 +233,13 @@ dac_pins = [
     ("BCK", "DAC_BCK"),
     ("SCK", "GND"),
 ]
-modules.append(ModuleBox("U2", "GY-PCM5102 (Pin Header, <- 3.5mm)", -18.2, -55.5, -1.2, -23.5, "#6b46c1", "TOP"))
+modules.append(ModuleBox("U2", "GY-PCM5102 (Pin Header, <- 3.5mm)", -17.75, -55.5, -0.75, -23.5, "#6b46c1", "TOP"))
 for i, (pin_name, net) in enumerate(dac_pins):
-    px = -16.05 + i * 2.54
-    add_pad("U2", pin_name, net, px, DAC_Y_HDR, 1.70, 2.50, shape="oval", drill=1.0, label=pin_name)
+    px = -15.60 + i * 2.54  # -15.60(VIN), -13.06(GND), -10.52(LCK), -7.98(DIN), -5.44(BCK), -2.90(SCK=GND)
+    add_pad("U2", pin_name, net, px, DAC_Y_HDR, 1.60, 2.45, shape="oval", drill=1.0, label=pin_name)
 # Auto-unmute bridge XSMT <-> A3V3 (2 header pins poked from top -> soldered on bottom!)
-add_pad("U2", "XSMT", "DAC_XSMT", -2.3, -31.5,  1.95, 1.95, shape="oval", drill=1.0, label="XSMT")
-add_pad("U2", "A3V3", "DAC_XSMT", -2.3, -36.58, 1.95, 1.95, shape="oval", drill=1.0, label="A3V3")
+add_pad("U2", "XSMT", "DAC_XSMT", -1.85, -31.5,  1.95, 1.95, shape="oval", drill=1.0, label="XSMT")
+add_pad("U2", "A3V3", "DAC_XSMT", -1.85, -36.58, 1.95, 1.95, shape="oval", drill=1.0, label="A3V3")
 
 # 9. U3: TP4056 Type-C Charger on 4 header pins / solid wire pins (USB-C facing BOTTOM -Y)
 TP_Y_HDR = -31.0
@@ -256,34 +257,17 @@ for pin_name, net, px in tp_pads:
 add_pad("J_BAT", "+", "BATT_P",  7.8, -25.2, 2.6, 2.6, shape="oval", drill=1.0, label="BAT+")
 add_pad("J_BAT", "-", "BATT_N", 12.0, -25.2, 2.6, 2.6, shape="oval", drill=1.0, label="BAT-")
 
-# 10. 5x THROUGH-HOLE TOP-SIDE WIRE JUMPERS!
-# Since the TOP side has ZERO copper, you can use simple bare/clipped resistor legs or AWG28 wire
-# poked in from TOP and soldered on BOTTOM — 100% short-proof!
-add_pad("J1", "1", "5V",        -9.9,  31.6, 1.85, 1.95, shape="oval", drill=1.0, label="J1.1")
-add_pad("J1", "2", "5V",        -5.0,  33.4, 1.85, 1.95, shape="oval", drill=1.0, label="J1.2")
-jumpers.append(Jumper("J1", "5V", -9.9, 31.6, -5.0, 33.4, "Top wire jumper: 5V (poke from top BEFORE U1)"))
-
-add_pad("J2", "1", "BATT_ADC",  -9.9,  41.8, 1.85, 1.95, shape="oval", drill=1.0, label="J2.1")
-add_pad("J2", "2", "BATT_ADC",  -5.0,  41.8, 1.85, 1.95, shape="oval", drill=1.0, label="J2.2")
-jumpers.append(Jumper("J2", "BATT_ADC", -9.9, 41.8, -5.0, 41.8, "Top wire jumper: BATT_ADC (optional if using R1/R2)"))
-
-add_pad("J3", "1", "3V3",        9.68, 24.5, 1.95, 2.05, shape="oval", drill=1.0, label="J3.1")
-add_pad("J3", "2", "3V3",       16.15, 24.5, 1.55, 2.10, shape="oval", drill=1.0, label="J3.2")
-jumpers.append(Jumper("J3", "3V3", 9.68, 24.5, 16.15, 24.5, "Top wire jumper: 3V3 hops to right rail"))
-
-add_pad("J4", "1", "OUT_P",    -17.45, -16.8, 1.55, 2.20, shape="oval", drill=1.0, label="J4.1")
-add_pad("J4", "2", "OUT_P",      0.50, -16.8, 1.95, 2.20, shape="oval", drill=1.0, label="J4.2")
-jumpers.append(Jumper("J4", "OUT_P", -17.45, -16.8, 0.50, -16.8, "Top wire jumper: OUT+ from TP4056 to left rail"))
-
-add_pad("J5", "1", "DAC_BCK",  -14.20, -20.6, 1.50, 1.95, shape="oval", drill=1.0, label="J5.1")
-add_pad("J5", "2", "DAC_BCK",   -5.89, -20.6, 1.75, 1.95, shape="oval", drill=1.0, label="J5.2")
-jumpers.append(Jumper("J5", "DAC_BCK", -14.20, -20.6, -5.89, -20.6, "Top wire jumper: DAC_BCK to U2.BCK"))
+# 10. ONLY 1 SINGLE TINY 6.5mm WIRE JUMPER ON THE ENTIRE 1-LAYER BOARD!! (Cut from 5 -> 1!)
+# Flash firmware with: pio run -e esp32s3_v21_pinheader -t upload (uses DAC=8,9,10 and BTN=11,12,13!)
+add_pad("J1", "1", "3V3",         9.68, 24.5, 1.95, 2.05, shape="oval", drill=1.0, label="J1.1")
+add_pad("J1", "2", "3V3",        16.15, 24.5, 1.55, 2.10, shape="oval", drill=1.0, label="J1.2")
+jumpers.append(Jumper("J1", "3V3", 9.68, 24.5, 16.15, 24.5, "ONLY jumper on board! 6.5mm straight wire for 3V3"))
 
 
 # ===========================================================================
-# 2. SINGLE-LAYER B.Cu TRACE ROUTING (exact top-view coords; mirrored on export)
+# 2. SINGLE-LAYER B.Cu TRACE ROUTING (ONLY 1 JUMPER — 99% PURE COPPER!)
 # ===========================================================================
-# 1. INMP441 Mic I2S0
+# 1. INMP441 Mic I2S0 (3 straight vertical traces!)
 add_track("MIC_SD",  [P("U1", "GPIO6"), P("J_MIC", "2")], width=SIG_W)
 add_track("MIC_WS",  [P("U1", "GPIO5"), P("J_MIC", "3")], width=SIG_W)
 add_track("MIC_SCK", [P("U1", "GPIO4"), P("J_MIC", "4")], width=SIG_W)
@@ -295,57 +279,59 @@ add_track("DAC_XSMT", [P("U2", "XSMT"), P("U2", "A3V3")], width=SIG_W)
 
 # 3. VBAT_SW (SW_PWR.1 -> D1.A & R1.1)
 add_track("VBAT_SW", [P("SW_PWR", "1"), (-13.2, 39.04), P("D1", "A")], width=1.0)
-add_track("VBAT_SW", [P("SW_PWR", "1"), (-13.0, 42.5), P("R1", "1")], width=SIG_W)
+add_track("VBAT_SW", [P("SW_PWR", "1"), (-13.5, 42.5), (-13.5, 46.2), P("R1", "1")], width=SIG_W)
 
-# 4. BATT_ADC (R2.2 -> R1.2 -> J2.1; J2.2 -> U1.GPIO1)
-add_track("BATT_ADC", [P("R2", "2"), P("R1", "2"), (-9.4, 43.5), P("J2", "1")], width=SIG_W)
-add_track("BATT_ADC", [P("J2", "2"), (9.68, 41.8), P("U1", "GPIO1")], width=SIG_W)
+# 4. BATT_ADC (ZERO JUMPER! R2.2 -> R1.2 -> straight across inside U1 -> U1.GPIO1!)
+add_track("BATT_ADC", [
+    P("R2", "2"), P("R1", "2"), (-9.2, 41.2), (9.68, 41.2), P("U1", "GPIO1")
+], width=0.65)
 
-# 5. OUT_P (U3.OUT+ -> J4.2; J4.1 -> left rail -> SW_PWR.2)
-add_track("OUT_P", [P("U3", "OUT+"), (4.0, -21.0), (0.5, -18.5), P("J4", "2")], width=1.0)
-add_track("OUT_P", [P("J4", "1"), (-17.45, 36.5), P("SW_PWR", "2")], width=0.80)
+# 5. OUT_P (ZERO JUMPER! Routes around bottom of U3/U2 above MH_BC, straight up far-left edge to SW_PWR.2!)
+add_track("OUT_P", [
+    P("U3", "OUT+"), (4.0, -49.6), (-17.55, -49.6), (-17.55, 36.5), P("SW_PWR", "2")
+], width=0.80)
 
-# 6. 5V Rail
-add_track("5V", [P("D1", "K"), P("J1", "1")], width=1.0)
-add_track("5V", [P("J1", "2"), (14.76, 33.4), P("U1", "5V")], width=1.0)
+# 6. 5V Rail (ZERO JUMPER! D1.K -> straight across U1 interior -> U1.5V -> C1.1 AND straight down left -> U2.VIN!)
+add_track("5V", [P("D1", "K"), (-9.2, 34.4), (14.76, 34.4), P("U1", "5V")], width=1.0)
 add_track("5V", [P("U1", "5V"), (14.40, 26.8), (14.40, 18.0), P("C1", "1")], width=0.80)
-add_track("5V", [P("D1", "K"), (-13.8, 31.2), (-15.85, 29.5), (-15.85, -22.8), P("U2", "VIN")], width=0.70)
+add_track("5V", [P("D1", "K"), (-13.8, 31.8), (-15.60, 29.5), P("U2", "VIN")], width=0.80)
 
-# 7. DAC I2S1 Signals
-add_track("DAC_BCK", [
-    P("U1", "GPIO7"), (-7.4, 44.62), (-7.4, 29.0), (-14.20, 29.0), P("J5", "1")
-], width=0.60)
-add_track("DAC_BCK", [P("J5", "2"), P("U2", "BCK")], width=0.60)
-
+# 7. DAC I2S1 Signals (ZERO JUMPERS! GPIO8/9/10 run straight down in exact order LCK/DIN/BCK -> U2!)
 add_track("DAC_LCK", [
-    P("U1", "GPIO8"), (-5.56, 26.5), (-12.7, 26.5), (-12.7, -22.2), (-10.97, -23.5), P("U2", "LCK")
-], width=0.60)
+    P("U1", "GPIO8"), (-5.56, 26.2), (-13.5, 26.2), (-13.5, -21.2), (-10.52, -23.0), P("U2", "LCK")
+], width=0.65)
 
 add_track("DAC_DIN", [
-    P("U1", "GPIO9"), (-3.02, 24.8), (-11.3, 24.8), (-11.3, -19.8), (-8.43, -22.5), P("U2", "DIN")
-], width=0.60)
+    P("U1", "GPIO9"), (-3.02, 24.4), (-11.8, 24.4), (-11.8, -19.8), (-7.98, -22.2), P("U2", "DIN")
+], width=0.65)
 
-# 8. 3x Through-Hole Tactile Button Signals
-add_track("BTN_PTT", [P("U1", "GPIO10"), (-0.48, 21.0), (-2.75, 18.0), P("BTN1", "1")], width=SIG_W)
-add_track("BTN_PTT", [P("BTN1", "1"), P("BTN1", "2")], width=SIG_W)
+add_track("DAC_BCK", [
+    P("U1", "GPIO10"), (-0.48, 22.6), (-10.2, 22.6), (-10.2, -18.2), (-5.44, -21.2), P("U2", "BCK")
+], width=0.65)
 
+# 8. 3x Through-Hole Tactile Button Signals (ZERO CROSSINGS! GPIO11=PIN, GPIO12=PTT, GPIO13=CANCEL!)
 add_track("BTN_PIN", [
-    P("U1", "GPIO11"), (2.06, 22.0), (6.5, 19.0), (6.5, 2.8), (-0.75, -0.5), P("BTN2", "2")
+    P("U1", "GPIO11"), (2.06, 20.8), (-6.8, 17.5), (-6.8, -1.5), (-7.25, -2.5), P("BTN2", "1")
 ], width=SIG_W)
 add_track("BTN_PIN", [P("BTN2", "1"), P("BTN2", "2")], width=SIG_W)
 
+add_track("BTN_PTT", [
+    P("U1", "GPIO12"), (4.60, 19.0), (3.75, 16.5), P("BTN1", "2")
+], width=SIG_W)
+add_track("BTN_PTT", [P("BTN1", "1"), P("BTN1", "2")], width=SIG_W)
+
 add_track("BTN_CANCEL", [
-    P("U1", "GPIO12"), (4.60, 23.2), (8.2, 20.2), (8.2, 1.5), (5.95, -1.0), P("BTN3", "1")
+    P("U1", "GPIO13"), (7.14, 18.0), (8.2, 16.5), (8.2, 1.0), (5.95, -1.5), P("BTN3", "1")
 ], width=SIG_W)
 add_track("BTN_CANCEL", [P("BTN3", "1"), P("BTN3", "2")], width=SIG_W)
 
-# 9. 3V3 Rail
-add_track("3V3", [P("U1", "3V3"), P("J3", "1")], width=SIG_W)
-add_track("3V3", [P("J3", "2"), (16.40, 26.8), (16.40, 49.0), (4.60, 49.0), P("J_MIC", "5")], width=0.55)
+# 9. 3V3 Rail (the ONLY jumper J1 on the entire board!)
+add_track("3V3", [P("U1", "3V3"), P("J1", "1")], width=SIG_W)
+add_track("3V3", [P("J1", "2"), (16.40, 26.8), (16.40, 49.0), (4.60, 49.0), P("J_MIC", "5")], width=0.55)
 
 # 10. GND Backbone (chamfered inside R3.2 corner, zero 180° backtracks!)
 add_track("GND", [
-    P("R2", "1"), (-13.0, 55.6), (-5.56, 55.6), P("J_MIC", "1")
+    P("R2", "1"), (-12.8, 55.6), (-5.56, 55.6), P("J_MIC", "1")
 ], width=0.75)
 add_track("GND", [
     (-5.56, 55.6), (15.50, 55.6), (17.80, 53.30), (17.80, -8.75), (17.80, -31.0), P("U3", "OUT-")
@@ -363,12 +349,12 @@ add_track("GND", [
 
 add_track("GND", [P("BTN1", "3"), P("BTN1", "4")], width=0.85)
 add_track("GND", [
-    P("BTN1", "3"), (-2.75, 4.2), (-9.6, 4.2), (-9.6, -8.75), P("BTN2", "3"), P("BTN2", "4"),
-    (1.5, -8.75), P("BTN3", "3"), P("BTN3", "4")
-], width=0.80)
+    P("BTN1", "4"), (2.60, 6.5), (2.60, -8.75)
+], width=0.85)
+add_track("GND", [P("BTN2", "3"), P("BTN2", "4"), (2.60, -8.75), P("BTN3", "3"), P("BTN3", "4")], width=0.80)
 add_track("GND", [
-    P("BTN2", "4"), (-0.75, -13.0), (-3.35, -14.8), P("U2", "SCK"),
-    (-3.35, -27.8), (-13.51, -27.8), P("U2", "GND")
+    P("BTN2", "4"), (-0.75, -13.0), (-2.90, -14.8), P("U2", "SCK"),
+    (-2.90, -27.8), (-13.06, -27.8), P("U2", "GND")
 ], width=0.85)
 
 
@@ -867,21 +853,21 @@ def write_dual_preview_svg(path: str) -> None:
         ("• TOP = bare FR4 (0 short risk, NO Kapton needed!)", "#e2e8f0", 10, False),
         ("• Plug ESP32 / DAC / TP4056 via 2.54mm pin headers", "#e2e8f0", 10, False),
         ("• Snap 3x 6x6x5mm tactile switches straight in!", "#e2e8f0", 10, False),
-        ("• Poke 5x wire jumpers J1-J5 from bare TOP side", "#e2e8f0", 10, False),
+        ("• ONLY 1 TINY 6.5mm WIRE JUMPER (J1: 3V3)!!", "#fde047", 10.5, True),
         ("• Flip board -> solder ALL pins on BOTTOM B.Cu!", "#e2e8f0", 10, False),
         ("• Snip pins flush -> Case v2.1 has 0.8mm PLA", "#e2e8f0", 10, False),
         ("  shield protecting LiPo 603048 underneath!", "#e2e8f0", 10, False),
         ("", "#fff", 8, False),
-        ("SOLDERING ORDER (8 MIN BUILD)", "#38bdf8", 12, True),
+        ("SOLDERING ORDER (6 MIN BUILD)", "#38bdf8", 12, True),
         ("1. Solder D1 (SS14) on B.Cu (line K faces DOWN!)", "#fca5a5", 10, True),
         ("   + optional R1/R2 (10K) & C1 (10uF) on B.Cu", "#cbd5e1", 9.8, False),
-        ("2. Poke 5x wire jumpers J1-J5 from TOP -> solder BOT", "#e2e8f0", 10, False),
+        ("2. Poke ONLY 1 wire jumper J1 (3V3) -> solder BOT", "#fde047", 10, True),
         ("3. Snap 3x tactile switches & SS12D00 -> solder BOT", "#e2e8f0", 10, False),
         ("4. Insert pin headers for U1, U2, U3, J_MIC ->", "#e2e8f0", 10, False),
         ("   solder bottom, drop modules on top, solder top!", "#e2e8f0", 10, False),
         ("5. Snip all bottom pin tips flush with flush cutter", "#e2e8f0", 10, False),
         ("6. Poke LiPo +/- wires into BAT+/BAT- -> solder BOT", "#e2e8f0", 10, False),
-        ("7. Connect 5 short wires J_MIC -> INMP441 in lid", "#e2e8f0", 10, False),
+        ("7. Flash: pio run -e esp32s3_v21_pinheader -t upload", "#4ade80", 9.8, True),
         ("", "#fff", 8, False),
         ("AUTO-BRIDGED ON PCB (ZERO EXTRA WIRES)", "#a78bfa", 11.5, True),
         ("• GY-PCM5102 SCK -> GND routed on B.Cu", "#e2e8f0", 10, False),

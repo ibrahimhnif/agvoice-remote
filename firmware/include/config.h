@@ -13,14 +13,24 @@ constexpr int PIN_MIC_WS  = 5;  // LRCLK
 constexpr int PIN_MIC_SD  = 6;  // DOUT -> ESP32
 
 // GY-PCM5102 Stereo I2S DAC (I2S_NUM_1 TX) — tie SCK -> GND on module!
-constexpr int PIN_DAC_BCK = 7;  // BCLK
-constexpr int PIN_DAC_LCK = 8;  // LRCLK
-constexpr int PIN_DAC_DIN = 9;  // DATA <- ESP32
-
 // 3x 6x6mm Tactile Push Buttons (Active LOW with internal INPUT_PULLUP)
+#ifdef AGVOICE_BOARD_V21
+// v2.1 1-Layer B.Cu Pin-Header PCB (reduces jumpers from 5 -> ONLY 1!)
+constexpr int PIN_DAC_LCK    = 8;  // LRCLK
+constexpr int PIN_DAC_DIN    = 9;  // DATA <- ESP32
+constexpr int PIN_DAC_BCK    = 10; // BCLK
+constexpr int PIN_BTN_PIN    = 11; // Tap = Pin / Live Chat toggle
+constexpr int PIN_BTN_PTT    = 12; // Hold >=300ms = PTT, Tap <300ms = Toggle
+constexpr int PIN_BTN_CANCEL = 13; // Tap = Cancel/Esc, Hold = Cycle mode
+#else
+// v1 hand-wired & v2 F.Cu Carrier PCB
+constexpr int PIN_DAC_BCK    = 7;  // BCLK
+constexpr int PIN_DAC_LCK    = 8;  // LRCLK
+constexpr int PIN_DAC_DIN    = 9;  // DATA <- ESP32
 constexpr int PIN_BTN_PTT    = 10; // Hold >=300ms = PTT, Tap <300ms = Toggle
 constexpr int PIN_BTN_PIN    = 11; // Tap = Pin / Live Chat toggle
 constexpr int PIN_BTN_CANCEL = 12; // Tap = Cancel/Esc, Hold = Cycle mode
+#endif
 
 // Optional Battery Voltage Divider (VBAT -> 10K -> GPIO1 -> 10K -> GND + 100nF)
 constexpr int PIN_BATT_ADC   = 1;  // ADC1_CH0

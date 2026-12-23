@@ -14,7 +14,7 @@ Dirancang ulang dari pengalaman soldering langsung di **v2 (`F.Cu`)** supaya **1
 | **Sisi Atas PCB** | Ada tembaga (butuh Kapton bawah modul) | **100% polos FR4 (0% risiko konslet!)** |
 | **Pasang ESP32 / DAC / TP4056** | Harus castellated / flush tanpa plastik header | **Tinggal tancep Male Pin Header standar `2.54 mm` dari atas → solder dari bawah!** |
 | **3× Tombol Tactile `6×6×5mm`** | Tekuk kaki SMD-style | **Through-hole asli (`1.0 mm`) — langsung tancep snap-in dari atas → solder bawah!** |
-| **5× Jumper Kawat (`J1–J5`)** | Wajib kabel berisolasi di sisi tembaga | **Through-hole dari sisi atas polos** — bebas pakai potongan kaki resistor / kawat biasa! |
+| **Jumper Kawat** | 5 jumper (wajib berisolasi) | **CUMA 1 JUMPER PENDEK (`J1`: 6.5 mm `3V3`)!!** |
 | **Proteksi Baterai LiPo** | Punggung rata tanpa lubang | **Pelindung `BattShield_v21` PLA 0.8 mm** (drop-in tanpa support) + celah udara `1.4 mm`! |
 | **Ukuran Case** | `43.2 × 119.2 × 18.0 mm` | **`43.2 × 119.2 × 23.2 mm`** *(tetap 18 mm lebih pendek dari v1!)* |
 
@@ -49,9 +49,9 @@ Buka peta dua sisi [`preview_pcb_v21_pinheader.png`](./preview_pcb_v21_pinheader
 1. **Solder `D1` (`SS14` SMD) di sisi BAWAH (`B.Cu`)** — posisi kanan-atas (di luar area baterai, aman!).  
    - **⚠️ Garis putih/Katoda (`K`) WAJIB menghadap BAWAH!**
    - *(Opsional di sisi `B.Cu`: `R1/R2` `10K` untuk sensor baterai & `C1` `10uF`.)*
-2. **Tancep 5 Jumper Kawat (`J1–J5`) dari sisi ATAS (polos)** → balik papan → solder di sisi BAWAH → potong rata ujung kakinya!
-   - Karena sisi atas 100% bebas tembaga, boleh pakai potongan kaki resistor / kawat tunggal biasa.
-   - Pastikan `J1` & `J2` sudah terpasang sebelum ESP32.
+2. **Tancep CUMA 1 Jumper Kawat (`J1`: `3V3`, panjang 6.5 mm!)** dari sisi ATAS (polos) tepat di bawah-kanan ESP32 → balik papan → solder di sisi BAWAH → potong rata!
+   - Karena sisi atas 100% bebas tembaga, boleh pakai 1 potong kaki resistor / kawat biasa.
+   - *(4 jumper lainnya sudah **100% DIHAPUS** karena jalur `DAC = GPIO8/9/10`, `BTN = GPIO11/12/13`, dan `OUT+` lewat bawah!)*
 3. **Tancep 3× Tactile Switch (`6×6×5mm`) & Slide Switch `SS12D00` dari sisi ATAS** → balik papan → solder dari sisi BAWAH → potong kaki rata pakai tang potong (*flush cutter*).
 4. **Pasang Pin Header standar `2.54 mm`** dari sisi ATAS untuk:
    - **`U1` (ESP32-S3 Super Mini)** — USB-C hadap KANAN (`→`)
@@ -59,9 +59,14 @@ Buka peta dua sisi [`preview_pcb_v21_pinheader.png`](./preview_pcb_v21_pinheader
    - **`U3` (TP4056)** — USB-C hadap BAWAH (`↓`)
    - **`J_MIC` (`INMP441 5P`)** — kiri → kanan: `GND, SD, WS, SCK, 3V3`
    - Solder semua pin header di sisi BAWAH → potong ujung pin rata → taruh modul di atas pin header → solder pin di atas modul!
-5. **Baterai & Mic:**
+5. **Baterai, Mic & Flash Firmware v2.1:**
    - Masukkan kabel Merah (`+`) & Hitam/Kuning (`-`) baterai `PH 603048` ke lubang **`BAT+` / `BAT-`** → solder di sisi BAWAH.
    - Sambung 5 kabel pendek (~2.5 cm) dari `J_MIC` ke modul `INMP441` di tutup `TopShell_v21` *(pastikan `L/R → GND` di board mic)*.
+   - **Flash firmware ESP32-S3 pakai env v2.1** (supaya mapping `DAC = GPIO8/9/10`, `BTN = GPIO11/12/13` aktif):
+     ```bash
+     cd firmware && pio run -e esp32s3_v21_pinheader -t upload
+     ```
+     *(Env lama `esp32s3_supermini` tetap tidak berubah untuk board v1 & v2.)*
 
 ---
 
