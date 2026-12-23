@@ -1,0 +1,11 @@
+# PlatformIO build artifacts & local recordings
+firmware/.pio/
+firmware/recordings/
+*.wav
+
+# Python / SolidCraft / macOS junk
+__pycache__/
+*.pyc
+.DS_Store
+*.bak
+.venv/

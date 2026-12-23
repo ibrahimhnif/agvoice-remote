@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGVoice Remote — Full Wiring Diagram (Final)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #e5e7eb);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .diagram-box {
+    background: #0b1120;
+    border: 1px solid var(--border, #263042);
+    border-radius: var(--radius, 10px);
+    padding: 10px;
+    overflow-x: auto;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-width: 680px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 11.5px;
+    padding-top: 8px;
+    border-top: 1px solid #1e293b;
+    margin-top: 8px;
+    color: #cbd5e1;
+  }
+  .leg {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sw {
+    width: 14px;
+    height: 4px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .card {
+    background: var(--card, #111827);
+    border: 1px solid var(--border, #263042);
+    border-radius: var(--radius, 10px);
+    padding: 12px;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .step-box {
+    background: rgba(148, 163, 184, 0.06);
+    border: 1px solid var(--border, #263042);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .step-box h4 {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    color: var(--primary, #38bdf8);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .step-box ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .step-box li {
+    margin-bottom: 3px;
+  }
+  code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    background: var(--code-background, rgba(148,163,184,0.16));
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  @media (max-width: 560px) {
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="diagram-box">
+    <svg viewBox="0 0 920 675" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <!-- Header -->
+      <text x="16" y="22" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="0.8">1. POWER: LiPo PH 603048 → TP4056 → SS12D00 → SS14 → ESP32 5V &amp; DAC VIN</text>
+
+      <!-- ================= LiPo PH 603048 ================= -->
+      <rect x="16" y="38" width="132" height="92" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="22" y="44" width="12" height="80" rx="2" fill="#eab308" opacity="0.9"/>
+      <text x="88" y="68" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">PH 603048</text>
+      <text x="88" y="83" fill="#94a3b8" font-size="9.5" text-anchor="middle">3.7V 1000mAh</text>
+      <text x="88" y="98" fill="#fbbf24" font-size="9" text-anchor="middle">Cek + / - dulu!</text>
+      <circle cx="148" cy="64" r="4.5" fill="#ef4444"/><text x="139" y="67" fill="#fca5a5" font-size="9" text-anchor="end">B+</text>
+      <circle cx="148" cy="108" r="4.5" fill="#94a3b8"/><text x="139" y="111" fill="#cbd5e1" font-size="9" text-anchor="end">B-</text>
+
+      <!-- ================= TP4056 6-Pin ================= -->
+      <rect x="184" y="34" width="148" height="104" rx="8" fill="#172554" stroke="#3b82f6" stroke-width="1.6"/>
+      <rect x="194" y="124" width="38" height="16" rx="3" fill="#94a3b8"/>
+      <text x="213" y="135" fill="#0f172a" font-size="8" font-weight="700" text-anchor="middle">USB-C</text>
+      <text x="258" y="52" fill="#eff6ff" font-size="11.5" font-weight="700" text-anchor="middle">TP4056 6-Pin</text>
+      <text x="258" y="88" fill="#93c5fd" font-size="9" text-anchor="middle">Charge + Proteksi</text>
+      <circle cx="184" cy="64" r="4.5" fill="#ef4444"/><text x="192" y="67" fill="#fca5a5" font-size="9.5">B+</text>
+      <circle cx="184" cy="108" r="4.5" fill="#94a3b8"/><text x="192" y="111" fill="#cbd5e1" font-size="9.5">B-</text>
+      <circle cx="332" cy="64" r="4.5" fill="#ef4444"/><text x="323" y="67" fill="#fca5a5" font-size="9.5" text-anchor="end">OUT+</text>
+      <circle cx="332" cy="108" r="4.5" fill="#94a3b8"/><text x="323" y="111" fill="#cbd5e1" font-size="9.5" text-anchor="end">OUT-</text>
+
+      <!-- Wires: LiPo -> TP4056 -->
+      <line x1="152" y1="64" x2="180" y2="64" stroke="#ef4444" stroke-width="2.6"/>
+      <line x1="152" y1="108" x2="180" y2="108" stroke="#94a3b8" stroke-width="2.6"/>
+
+      <!-- ================= SS12D00 Slide Switch ================= -->
+      <rect x="372" y="34" width="136" height="72" rx="7" fill="#292524" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="440" y="50" fill="#fef3c7" font-size="11" font-weight="700" text-anchor="middle">SS12D00 (3-Pin)</text>
+      <text x="440" y="62" fill="#fcd34d" font-size="8.8" text-anchor="middle">Slide Switch ON/OFF</text>
+      <circle cx="398" cy="94" r="4.5" fill="#f97316"/><text x="398" y="84" fill="#fdba74" font-size="8.5" text-anchor="middle">P1 (ON)</text>
+      <circle cx="440" cy="94" r="4.5" fill="#ef4444"/><text x="440" y="84" fill="#fca5a5" font-size="8.5" text-anchor="middle">P2 (COM)</text>
+      <circle cx="482" cy="94" r="4" fill="#475569"/><text x="482" y="84" fill="#64748b" font-size="8.5" text-anchor="middle">P3 (OFF)</text>
+
+      <!-- Wire: TP4056 OUT+ -> Switch P2 (COM) -->
+      <path d="M 336 64 L 352 64 L 352 120 L 440 120 L 440 98" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+
+      <!-- ================= SS14 Schottky Diode ================= -->
+      <rect x="546" y="42" width="108" height="44" rx="6" fill="#18181b" stroke="#e4e4e7" stroke-width="1.5"/>
+      <rect x="636" y="43" width="12" height="42" fill="#e4e4e7"/>
+      <text x="590" y="61" fill="#f4f4f5" font-size="11.5" font-weight="700" text-anchor="middle">SS14</text>
+      <text x="590" y="75" fill="#a1a1aa" font-size="8.5" text-anchor="middle">Garis = Katoda →</text>
+
+      <!-- Wire: Switch P1 (ON) -> SS14 Anoda -->
+      <path d="M 398 98 L 398 134 L 524 134 L 524 64 L 546 64" fill="none" stroke="#f97316" stroke-width="2.5"/>
+      <circle cx="524" cy="134" r="4" fill="#f97316"/>
+
+      <!-- ================= 5V POWER RAIL BUS (Post-SS14!) ================= -->
+      <!-- SS14 Katoda -> 5V Bus (X=678) -> ESP32 5V & GY-PCM5102 VIN -->
+      <path d="M 654 64 L 680 64 L 680 250 L 580 250" fill="none" stroke="#ef4444" stroke-width="2.8"/>
+      <circle cx="680" cy="250" r="4.5" fill="#ef4444"/>
+      <rect x="690" y="54" width="212" height="58" rx="7" fill="#1f1215" stroke="#ef4444" stroke-width="1.2"/>
+      <text x="700" y="71" fill="#fca5a5" font-size="10" font-weight="700">RAIL 5V / VBAT (Setelah SS14)</text>
+      <text x="700" y="86" fill="#fecaca" font-size="9.2">→ ESP32-S3 pin 5V</text>
+      <text x="700" y="100" fill="#fecaca" font-size="9.2">→ GY-PCM5102 pin VIN (jalan di USB &amp; Bat!)</text>
+
+      <!-- ================= OPTIONAL BATTERY MONITOR (10K + 10K + 100nF -> GPIO1) ================= -->
+      <rect x="16" y="156" width="254" height="72" rx="8" fill="#111827" stroke="#38bdf8" stroke-dasharray="4 3" stroke-width="1.2"/>
+      <text x="26" y="172" fill="#7dd3fc" font-size="9.5" font-weight="700">OPSIONAL: CEK % BATERAI (GPIO1)</text>
+      <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9.2" xml:space="preserve">
+        <text x="26" y="189" fill="#fdba74">Switch P1 ─[10K]─┬─[10K]─ GND</text>
+        <text x="26" y="203" fill="#7dd3fc">                 ├─[100nF]─ GND</text>
+        <text x="26" y="217" fill="#7dd3fc">                 └─► ESP32 GPIO1</text>
+      </g>
+      <!-- Dotted tap from Switch P1 node to divider -->
+      <path d="M 524 134 L 524 146 L 142 146 L 142 156" fill="none" stroke="#f97316" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <!-- Dotted wire from divider -> ESP32 GPIO1 -->
+      <path d="M 270 214 L 306 214 L 306 306 L 336 306" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+      <!-- ================= COMMON GND BUS ================= -->
+      <!-- TP4056 OUT- -> Common GND Bus (X=600) -> ESP32 GND, INMP441 GND+L/R, DAC GND+SCK, Buttons GND -->
+      <path d="M 332 112 L 332 162 L 606 162 L 606 278 L 580 278" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+      <circle cx="606" cy="278" r="4.5" fill="#94a3b8"/>
+      <!-- GND down to DAC & Buttons -->
+      <path d="M 606 278 L 606 640 L 258 640 L 258 606" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 3"/>
+      <!-- GND branch to INMP441 -->
+      <path d="M 332 162 L 318 162 L 318 242 L 246 242 L 246 330" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 3"/>
+      <!-- GND branch to 3 Buttons -->
+      <path d="M 606 162 L 892 162 L 892 490" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 3"/>
+
+      <!-- ================= ESP32-S3 SUPER MINI (CENTER) ================= -->
+      <rect x="336" y="210" width="244" height="298" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>
+      <!-- USB-C on top -->
+      <rect x="432" y="200" width="52" height="20" rx="4" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="458" y="213" fill="#0f172a" font-size="9" font-weight="700" text-anchor="middle">USB-C</text>
+      <text x="458" y="238" fill="#f8fafc" font-size="12.5" font-weight="700" text-anchor="middle">ESP32-S3</text>
+      <text x="458" y="251" fill="#38bdf8" font-size="9.2" font-weight="600" text-anchor="middle">Super Mini (Tampak Atas)</text>
+      <rect x="432" y="272" width="52" height="52" rx="4" fill="#1e293b" stroke="#475569"/>
+      <text x="458" y="301" fill="#94a3b8" font-size="9" text-anchor="middle">S3FH4R2</text>
+      <!-- Onboard RGB LED -->
+      <circle cx="458" cy="354" r="8" fill="#22d3ee" opacity="0.25"/>
+      <circle cx="458" cy="354" r="4" fill="#22d3ee"/>
+      <text x="458" y="372" fill="#67e8f9" font-size="8.5" text-anchor="middle">RGB (GPIO48)</text>
+      <text x="458" y="384" fill="#64748b" font-size="8" text-anchor="middle">Built-in</text>
+
+      <!-- ESP32 LEFT PINS (TX, RX, 1..7) -->
+      <g font-size="9.5" font-weight="600">
+        <circle cx="336" cy="250" r="4" fill="#475569"/><text x="345" y="254" fill="#64748b">TX (43)</text>
+        <circle cx="336" cy="278" r="4" fill="#475569"/><text x="345" y="282" fill="#64748b">RX (44)</text>
+        <circle cx="336" cy="306" r="4.5" fill="#38bdf8"/><text x="345" y="310" fill="#7dd3fc">1 (BATT)</text>
+        <circle cx="336" cy="334" r="4" fill="#475569"/><text x="345" y="338" fill="#64748b">2</text>
+        <circle cx="336" cy="362" r="4" fill="#475569"/><text x="345" y="366" fill="#64748b">3 (skip)</text>
+        <circle cx="336" cy="390" r="5" fill="#10b981"/><text x="345" y="394" fill="#6ee7b7">4 (MIC SCK)</text>
+        <circle cx="336" cy="418" r="5" fill="#10b981"/><text x="345" y="422" fill="#6ee7b7">5 (MIC WS)</text>
+        <circle cx="336" cy="446" r="5" fill="#10b981"/><text x="345" y="450" fill="#6ee7b7">6 (MIC SD)</text>
+        <circle cx="336" cy="474" r="5" fill="#a855f7"/><text x="345" y="478" fill="#d8b4fe">7 (DAC BCK)</text>
+      </g>
+
+      <!-- ESP32 RIGHT PINS (5V, GND, 3V3, 13..8) -->
+      <g font-size="9.5" font-weight="600" text-anchor="end">
+        <circle cx="580" cy="250" r="5" fill="#ef4444"/><text x="571" y="254" fill="#fca5a5">5V</text>
+        <circle cx="580" cy="278" r="5" fill="#94a3b8"/><text x="571" y="282" fill="#cbd5e1">GND</text>
+        <circle cx="580" cy="306" r="5" fill="#f59e0b"/><text x="571" y="310" fill="#fcd34d">3V3</text>
+        <circle cx="580" cy="334" r="4" fill="#475569"/><text x="571" y="338" fill="#64748b">13</text>
+        <circle cx="580" cy="362" r="5" fill="#3b82f6"/><text x="571" y="366" fill="#93c5fd">12 (CANCEL)</text>
+        <circle cx="580" cy="390" r="5" fill="#3b82f6"/><text x="571" y="394" fill="#93c5fd">11 (PIN)</text>
+        <circle cx="580" cy="418" r="5" fill="#fb923c"/><text x="571" y="422" fill="#fdba74">10 (PTT)</text>
+        <circle cx="580" cy="446" r="5" fill="#a855f7"/><text x="571" y="450" fill="#d8b4fe">9 (DAC DIN)</text>
+        <circle cx="580" cy="474" r="5" fill="#a855f7"/><text x="571" y="478" fill="#d8b4fe">8 (DAC LCK)</text>
+      </g>
+
+      <!-- ================= 3.3V WIRE: ESP32 3V3 -> INMP441 VDD ================= -->
+      <path d="M 585 306 L 594 306 L 594 184 L 258 184 L 258 312 L 240 312" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+
+      <!-- ================= INMP441 MIC (MIDDLE LEFT) ================= -->
+      <rect x="16" y="256" width="224" height="162" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.6"/>
+      <circle cx="62" cy="312" r="24" fill="#047857" stroke="#34d399" stroke-width="1.5"/>
+      <circle cx="62" cy="312" r="5" fill="#fbbf24"/>
+      <text x="150" y="278" fill="#ecfdf5" font-size="12" font-weight="700" text-anchor="middle">INMP441 Mic</text>
+      <text x="150" y="292" fill="#6ee7b7" font-size="9.5" text-anchor="middle">I2S0 RX (Mono Left)</text>
+      <text x="62" y="352" fill="#a7f3d0" font-size="8.5" text-anchor="middle">Lubang emas</text>
+      <text x="62" y="363" fill="#a7f3d0" font-size="8.5" text-anchor="middle">hadap grille</text>
+      <rect x="24" y="378" width="96" height="28" rx="4" fill="#022c22" stroke="#34d399" stroke-width="0.9"/>
+      <text x="72" y="390" fill="#fde68a" font-size="8.2" font-weight="600" text-anchor="middle">+ Cap 100nF</text>
+      <text x="72" y="401" fill="#a7f3d0" font-size="8" text-anchor="middle">di VDD ↔ GND</text>
+
+      <!-- INMP441 pins -->
+      <g font-size="9.5" text-anchor="end">
+        <circle cx="240" cy="312" r="4" fill="#f59e0b"/><text x="230" y="315" fill="#fcd34d">VDD</text>
+        <circle cx="240" cy="330" r="4" fill="#94a3b8"/><text x="230" y="333" fill="#cbd5e1">GND</text>
+        <circle cx="240" cy="348" r="4" fill="#94a3b8"/><text x="230" y="351" fill="#cbd5e1">L/R</text>
+        <circle cx="240" cy="368" r="4" fill="#10b981"/><text x="230" y="371" fill="#6ee7b7">SCK</text>
+        <circle cx="240" cy="386" r="4" fill="#10b981"/><text x="230" y="389" fill="#6ee7b7">WS</text>
+        <circle cx="240" cy="404" r="4" fill="#10b981"/><text x="230" y="407" fill="#6ee7b7">SD</text>
+      </g>
+      <!-- Jumper L/R -> GND on INMP441 -->
+      <path d="M 244 330 L 252 330 L 252 348 L 244 348" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+      <circle cx="252" cy="330" r="3" fill="#94a3b8"/>
+      <!-- INMP441 -> ESP32 I2S0 wires -->
+      <path d="M 244 368 L 296 368 L 296 390 L 331 390" fill="none" stroke="#10b981" stroke-width="2.2"/>
+      <path d="M 244 386 L 286 386 L 286 418 L 331 418" fill="none" stroke="#34d399" stroke-width="2.2"/>
+      <path d="M 244 404 L 276 404 L 276 446 L 331 446" fill="none" stroke="#059669" stroke-width="2.2"/>
+
+      <!-- ================= GY-PCM5102 DAC (BOTTOM LEFT) ================= -->
+      <rect x="16" y="446" width="234" height="178" rx="10" fill="#2e1065" stroke="#a855f7" stroke-width="1.6"/>
+      <rect x="10" y="556" width="22" height="32" rx="3" fill="#111827" stroke="#c084fc"/>
+      <text x="133" y="468" fill="#faf5ff" font-size="12" font-weight="700" text-anchor="middle">GY-PCM5102 (Aliot)</text>
+      <text x="133" y="482" fill="#d8b4fe" font-size="9.5" text-anchor="middle">I2S1 TX · Jack 3.5mm Samping</text>
+      <text x="38" y="576" fill="#e9d5ff" font-size="8.5" font-weight="600">3.5mm</text>
+      <rect x="38" y="586" width="126" height="28" rx="4" fill="#1e0a45" stroke="#c084fc" stroke-width="0.9"/>
+      <text x="101" y="598" fill="#fde68a" font-size="8.2" font-weight="600" text-anchor="middle">+ Cap 10uF &amp; 100nF</text>
+      <text x="101" y="609" fill="#e9d5ff" font-size="8" text-anchor="middle">di VIN ↔ GND</text>
+
+      <!-- DAC 6-pin header (exact order on Aliot board: SCK, BCK, DIN, LCK, GND, VIN) -->
+      <g font-size="9.5" text-anchor="end">
+        <circle cx="250" cy="500" r="4" fill="#94a3b8"/><text x="240" y="503" fill="#cbd5e1">SCK</text>
+        <circle cx="250" cy="520" r="4" fill="#a855f7"/><text x="240" y="523" fill="#d8b4fe">BCK</text>
+        <circle cx="250" cy="540" r="4" fill="#c084fc"/><text x="240" y="543" fill="#e9d5ff">DIN</text>
+        <circle cx="250" cy="560" r="4" fill="#9333ea"/><text x="240" y="563" fill="#d8b4fe">LCK</text>
+        <circle cx="250" cy="580" r="4" fill="#94a3b8"/><text x="240" y="583" fill="#cbd5e1">GND</text>
+        <circle cx="250" cy="600" r="4" fill="#ef4444"/><text x="240" y="603" fill="#fca5a5">VIN</text>
+      </g>
+      <!-- SCK -> GND short jumper on DAC -->
+      <path d="M 254 500 L 266 500 L 266 580 L 254 580" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
+      <circle cx="266" cy="580" r="3" fill="#94a3b8"/>
+      <path d="M 266 580 L 266 640" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 3"/>
+      <!-- DAC I2S1 wires -> ESP32 GPIO7, 9, 8 -->
+      <path d="M 254 520 L 304 520 L 304 474 L 331 474" fill="none" stroke="#a855f7" stroke-width="2.2"/>
+      <path d="M 254 540 L 624 540 L 624 446 L 585 446" fill="none" stroke="#c084fc" stroke-width="2.2"/>
+      <path d="M 254 560 L 638 560 L 638 474 L 585 474" fill="none" stroke="#9333ea" stroke-width="2.2"/>
+      <!-- DAC VIN -> 5V Bus (ESP32 5V post-SS14!) -->
+      <path d="M 254 600 L 680 600 L 680 250" fill="none" stroke="#ef4444" stroke-width="2.6"/>
+
+      <!-- ================= 3x TACTILE BUTTONS (RIGHT) ================= -->
+      <rect x="702" y="250" width="198" height="278" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+      <text x="801" y="274" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">3× Tactile 6×6×5mm</text>
+      <text x="801" y="288" fill="#94a3b8" font-size="9.2" text-anchor="middle">di SwitchPlate (Active LOW)</text>
+
+      <!-- Cancel Button -->
+      <rect x="716" y="310" width="162" height="54" rx="7" fill="#0f172a" stroke="#94a3b8" stroke-width="1.4"/>
+      <circle cx="740" cy="337" r="10" fill="#9ca3af"/>
+      <text x="758" y="333" fill="#f8fafc" font-size="10.5" font-weight="700">CANCEL / MODE</text>
+      <text x="758" y="348" fill="#93c5fd" font-size="9.2">GPIO12 ↔ GND</text>
+
+      <!-- Pin Button -->
+      <rect x="716" y="378" width="162" height="54" rx="7" fill="#0f172a" stroke="#3b82f6" stroke-width="1.4"/>
+      <circle cx="740" cy="405" r="10" fill="#3b82f6"/>
+      <text x="758" y="401" fill="#f8fafc" font-size="10.5" font-weight="700">PIN / LIVE CHAT</text>
+      <text x="758" y="416" fill="#93c5fd" font-size="9.2">GPIO11 ↔ GND</text>
+
+      <!-- PTT Button -->
+      <rect x="716" y="446" width="162" height="60" rx="7" fill="#0f172a" stroke="#f97316" stroke-width="1.8"/>
+      <circle cx="740" cy="476" r="13" fill="#ff5a36"/>
+      <text x="760" y="472" fill="#f8fafc" font-size="11" font-weight="700">PTT / DICTATE</text>
+      <text x="760" y="488" fill="#fdba74" font-size="9.2">GPIO10 ↔ GND</text>
+
+      <!-- Button wires from ESP32 GPIO12, 11, 10 -->
+      <path d="M 585 362 L 656 362 L 656 337 L 716 337" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
+      <path d="M 585 390 L 664 390 L 664 405 L 716 405" fill="none" stroke="#60a5fa" stroke-width="2.2"/>
+      <path d="M 585 418 L 656 418 L 656 476 L 716 476" fill="none" stroke="#fb923c" stroke-width="2.5"/>
+
+      <!-- Common GND daisy chain on right side of all 3 buttons -->
+      <path d="M 878 337 L 892 337 M 878 405 L 892 405 M 878 476 L 892 476" fill="none" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="892" cy="337" r="3" fill="#94a3b8"/>
+      <circle cx="892" cy="405" r="3" fill="#94a3b8"/>
+      <circle cx="892" cy="476" r="3" fill="#94a3b8"/>
+
+      <!-- Bottom Quick Notes -->
+      <rect x="702" y="544" width="198" height="104" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="714" y="564" fill="#e0f2fe" font-size="10.5" font-weight="700">Cek Sebelum Nyalain:</text>
+      <text x="714" y="582" fill="#fca5a5" font-size="9.3">1. Garis SS14 → ke ESP 5V</text>
+      <text x="714" y="597" fill="#fde68a" font-size="9.3">2. DAC SCK → wajib ke GND</text>
+      <text x="714" y="612" fill="#a7f3d0" font-size="9.3">3. Mic L/R → wajib ke GND</text>
+      <text x="714" y="627" fill="#cbd5e1" font-size="9.3">4. Semua GND jadi 1 jalur</text>
+      <text x="714" y="641" fill="#93c5fd" font-size="9.3">5. Tandai kabel GND hitam!</text>
+    </svg>
+
+    <div class="legend">
+      <span class="leg"><span class="sw" style="background:#ef4444"></span>5V / VBAT+ (ESP 5V + DAC VIN)</span>
+      <span class="leg"><span class="sw" style="background:#f97316"></span>Switch Output / PTT</span>
+      <span class="leg"><span class="sw" style="background:#f59e0b"></span>3.3V (ESP 3V3 → Mic VDD)</span>
+      <span class="leg"><span class="sw" style="background:#94a3b8"></span>Common GND (semua nyatu)</span>
+      <span class="leg"><span class="sw" style="background:#10b981"></span>I2S0 Mic (GPIO 4, 5, 6)</span>
+      <span class="leg"><span class="sw" style="background:#a855f7"></span>I2S1 DAC (GPIO 7, 8, 9)</span>
+      <span class="leg"><span class="sw" style="background:#3b82f6"></span>Buttons (GPIO 10, 11, 12)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="steps-grid">
+      <div class="step-box">
+        <h4>1. Jalur Daya (Power)</h4>
+        <ul>
+          <li>LiPo <code>PH 603048</code> Merah (<code>+</code>) → TP4056 <code>B+</code>, Kuning (<code>-</code>) → <code>B-</code> <em>(cek multimeter!)</em></li>
+          <li>TP4056 <code>OUT+</code> → Switch <code>SS12D00</code> <strong>Pin 2 (tengah)</strong></li>
+          <li>Switch <strong>Pin 1</strong> → <code>SS14</code> (anoda) → <strong>Katoda (ada garis)</strong> → ESP32 <code>5V</code></li>
+          <li>TP4056 <code>OUT-</code> → ESP32 <code>GND</code> <em>(Common GND)</em></li>
+        </ul>
+      </div>
+      <div class="step-box">
+        <h4>2. GY-PCM5102 (DAC — 6 Kabel)</h4>
+        <ul>
+          <li><code>VIN</code> → ESP32 <code>5V</code> <em>(+ <code>10uF</code> &amp; <code>100nF</code> ke GND)</em></li>
+          <li><code>GND</code> → Common <code>GND</code></li>
+          <li><code>SCK</code> → <strong>jumper ke <code>GND</code></strong> <em>(wajib!)</em></li>
+          <li><code>BCK</code> → <code>GPIO7</code> · <code>LCK</code> → <code>GPIO8</code> · <code>DIN</code> → <code>GPIO9</code></li>
+        </ul>
+      </div>
+      <div class="step-box">
+        <h4>3. INMP441 (Mic — 6 Kabel)</h4>
+        <ul>
+          <li><code>VDD</code> → ESP32 <code>3V3</code> <em>(+ <code>100nF</code> ke GND)</em></li>
+          <li><code>GND</code> → Common <code>GND</code></li>
+          <li><code>L/R</code> → <strong>jumper ke <code>GND</code></strong> <em>(Left channel)</em></li>
+          <li><code>SCK</code> → <code>GPIO4</code> · <code>WS</code> → <code>GPIO5</code> · <code>SD</code> → <code>GPIO6</code></li>
+        </ul>
+      </div>
+      <div class="step-box">
+        <h4>4. 3 Tombol + Battery %</h4>
+        <ul>
+          <li><strong>PTT</strong>: <code>GPIO10</code> ↔ <code>GND</code></li>
+          <li><strong>Pin / Live Chat</strong>: <code>GPIO11</code> ↔ <code>GND</code></li>
+          <li><strong>Cancel / Mode</strong>: <code>GPIO12</code> ↔ <code>GND</code></li>
+          <li><em>Opsional Battery %</em>: Switch P1 → <code>10K</code> → <code>GPIO1</code> (+<code>100nF</code>) → <code>10K</code> → <code>GND</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

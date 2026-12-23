@@ -1,0 +1,3150 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "case_w",
+        "expression": "45.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "case_l",
+        "expression": "137.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "case_h",
+        "expression": "21.5 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "wall",
+        "expression": "2.2 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "split_z",
+        "expression": "13.0 mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "corner_r",
+        "expression": "5.5 mm"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 0.0,
+        "name": "Sk_BottomOuter_1"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -22.5,
+          -68.5
+        ],
+        "p1": [
+          22.5,
+          68.5
+        ],
+        "radius": 5.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_BottomOuter_1",
+        "distance": 13.0,
+        "operation": "new",
+        "name": "BottomOuter",
+        "body_name": "BottomShell"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "BottomShell",
+        "edges": [
+          [
+            0.0,
+            -68.5,
+            0.0
+          ]
+        ],
+        "distance": 1.5,
+        "tangent_chain": true,
+        "name": "BottomOuterChamfer"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 2.0,
+        "name": "Sk_BottomCavity_2"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -20.3,
+          -66.3
+        ],
+        "p1": [
+          20.3,
+          66.3
+        ],
+        "radius": 3.3
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_BottomCavity_2",
+        "distance": 12.0,
+        "operation": "cut",
+        "name": "BottomCavity",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 13.0,
+        "name": "Sk_BottomAlignLip_3"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -21.25,
+          -67.25
+        ],
+        "p1": [
+          21.25,
+          67.25
+        ],
+        "radius": 4.25
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -20.3,
+          -66.3
+        ],
+        "p1": [
+          20.3,
+          66.3
+        ],
+        "radius": 3.3
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_BottomAlignLip_3",
+        "profiles": [
+          {
+            "point": [
+              20.775,
+              0.0
+            ]
+          }
+        ],
+        "distance": 1.4,
+        "operation": "join",
+        "name": "BottomAlignLip",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 2.0,
+        "name": "Sk_BotBoss_BotCtr_4"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0.0,
+          -62.0
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0.0,
+          -62.0
+        ],
+        "radius": 1.15
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_BotBoss_BotCtr_4",
+        "profiles": [
+          {
+            "point": [
+              1.775,
+              -62.0
+            ]
+          }
+        ],
+        "distance": 10.85,
+        "operation": "join",
+        "name": "BotBoss_BotCtr",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          -62.0,
+          -0.5
+        ],
+        "diameter": 2.3,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "BotScrewThru_BotCtr",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          -62.0,
+          -0.1
+        ],
+        "diameter": 4.4,
+        "height": 1.9,
+        "operation": "cut",
+        "name": "BotScrewCB_BotCtr",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 2.0,
+        "name": "Sk_BotBoss_MidL_5"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -17.3,
+          -25.5
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -17.3,
+          -25.5
+        ],
+        "radius": 1.15
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_BotBoss_MidL_5",
+        "profiles": [
+          {
+            "point": [
+              -15.525,
+              -25.5
+            ]
+          }
+        ],
+        "distance": 10.85,
+        "operation": "join",
+        "name": "BotBoss_MidL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -17.3,
+          -25.5,
+          -0.5
+        ],
+        "diameter": 2.3,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "BotScrewThru_MidL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -17.3,
+          -25.5,
+          -0.1
+        ],
+        "diameter": 4.4,
+        "height": 1.9,
+        "operation": "cut",
+        "name": "BotScrewCB_MidL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 2.0,
+        "name": "Sk_BotBoss_MidR_6"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          17.3,
+          -25.5
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          17.3,
+          -25.5
+        ],
+        "radius": 1.15
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_BotBoss_MidR_6",
+        "profiles": [
+          {
+            "point": [
+              19.075,
+              -25.5
+            ]
+          }
+        ],
+        "distance": 10.85,
+        "operation": "join",
+        "name": "BotBoss_MidR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          17.3,
+          -25.5,
+          -0.5
+        ],
+        "diameter": 2.3,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "BotScrewThru_MidR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          17.3,
+          -25.5,
+          -0.1
+        ],
+        "diameter": 4.4,
+        "height": 1.9,
+        "operation": "cut",
+        "name": "BotScrewCB_MidR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 2.0,
+        "name": "Sk_BotBoss_TopL_7"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -16.5,
+          59.0
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -16.5,
+          59.0
+        ],
+        "radius": 1.15
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_BotBoss_TopL_7",
+        "profiles": [
+          {
+            "point": [
+              -14.725,
+              59.0
+            ]
+          }
+        ],
+        "distance": 10.85,
+        "operation": "join",
+        "name": "BotBoss_TopL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -16.5,
+          59.0,
+          -0.5
+        ],
+        "diameter": 2.3,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "BotScrewThru_TopL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -16.5,
+          59.0,
+          -0.1
+        ],
+        "diameter": 4.4,
+        "height": 1.9,
+        "operation": "cut",
+        "name": "BotScrewCB_TopL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 2.0,
+        "name": "Sk_BotBoss_TopR_8"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          16.5,
+          59.0
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          16.5,
+          59.0
+        ],
+        "radius": 1.15
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_BotBoss_TopR_8",
+        "profiles": [
+          {
+            "point": [
+              18.275,
+              59.0
+            ]
+          }
+        ],
+        "distance": 10.85,
+        "operation": "join",
+        "name": "BotBoss_TopR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          16.5,
+          59.0,
+          -0.5
+        ],
+        "diameter": 2.3,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "BotScrewThru_TopR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          16.5,
+          59.0,
+          -0.1
+        ],
+        "diameter": 4.4,
+        "height": 1.9,
+        "operation": "cut",
+        "name": "BotScrewCB_TopR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -19.6,
+          -62.2,
+          2.0
+        ],
+        "length": 1.8,
+        "width": 32.0,
+        "height": 1.4,
+        "operation": "join",
+        "name": "DacRailL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -4.8,
+          -62.2,
+          2.0
+        ],
+        "length": 1.8,
+        "width": 32.0,
+        "height": 1.4,
+        "operation": "join",
+        "name": "DacRailR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -20.1,
+          -30.2,
+          2.0
+        ],
+        "length": 2.6,
+        "width": 1.5,
+        "height": 5.5,
+        "operation": "join",
+        "name": "DacBackstopL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -5.2,
+          -30.2,
+          2.0
+        ],
+        "length": 2.7,
+        "width": 1.5,
+        "height": 5.5,
+        "operation": "join",
+        "name": "DacBackstopR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -16.5,
+          -63.6,
+          2.0
+        ],
+        "length": 10.0,
+        "width": 1.4,
+        "height": 4.5,
+        "operation": "join",
+        "name": "DacFrontStop",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -2.3,
+          -59.2,
+          2.0
+        ],
+        "length": 4.6,
+        "width": 30.5,
+        "height": 6.5,
+        "operation": "join",
+        "name": "ZoneADivider",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          3.0,
+          -62.7,
+          2.0
+        ],
+        "length": 1.8,
+        "width": 26.4,
+        "height": 1.4,
+        "operation": "join",
+        "name": "TpRailL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          17.8,
+          -62.7,
+          2.0
+        ],
+        "length": 1.8,
+        "width": 26.4,
+        "height": 1.4,
+        "operation": "join",
+        "name": "TpRailR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          2.5,
+          -36.3,
+          2.0
+        ],
+        "length": 5.0,
+        "width": 1.5,
+        "height": 5.5,
+        "operation": "join",
+        "name": "TpBackstopL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          15.0,
+          -36.3,
+          2.0
+        ],
+        "length": 5.1,
+        "width": 1.5,
+        "height": 5.5,
+        "operation": "join",
+        "name": "TpBackstopR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -14.0,
+          -23.7,
+          2.0
+        ],
+        "length": 18.5,
+        "width": 1.4,
+        "height": 5.5,
+        "operation": "join",
+        "name": "BattStopBot",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -12.0,
+          29.7,
+          2.0
+        ],
+        "length": 24.0,
+        "width": 1.4,
+        "height": 5.5,
+        "operation": "join",
+        "name": "BattStopTop",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -20.3,
+          -22.3,
+          2.0
+        ],
+        "length": 3.5,
+        "width": 52.0,
+        "height": 8.8,
+        "operation": "join",
+        "name": "PlateLedgeL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          16.8,
+          -22.3,
+          2.0
+        ],
+        "length": 3.5,
+        "width": 52.0,
+        "height": 8.8,
+        "operation": "join",
+        "name": "PlateLedgeR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -20.1,
+          -22.8,
+          2.0
+        ],
+        "length": 2.5,
+        "width": 53.0,
+        "height": 4.2,
+        "operation": "cut",
+        "name": "WireChanL",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          17.6,
+          -22.8,
+          2.0
+        ],
+        "length": 2.5,
+        "width": 53.0,
+        "height": 4.2,
+        "operation": "cut",
+        "name": "WireChanR",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -3.0,
+          32.1,
+          2.0
+        ],
+        "length": 23.2,
+        "width": 2.0,
+        "height": 2.0,
+        "operation": "join",
+        "name": "EspRailBot",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -3.0,
+          47.9,
+          2.0
+        ],
+        "length": 23.2,
+        "width": 2.0,
+        "height": 2.0,
+        "operation": "join",
+        "name": "EspRailTop",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -3.0,
+          30.5,
+          2.0
+        ],
+        "length": 23.2,
+        "width": 1.2,
+        "height": 5.8,
+        "operation": "join",
+        "name": "EspGuideBot",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -3.0,
+          50.3,
+          2.0
+        ],
+        "length": 23.2,
+        "width": 1.2,
+        "height": 5.8,
+        "operation": "join",
+        "name": "EspGuideTop",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -4.4,
+          30.5,
+          2.0
+        ],
+        "length": 1.4,
+        "width": 4.2,
+        "height": 5.8,
+        "operation": "join",
+        "name": "EspStopA",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -4.4,
+          47.3,
+          2.0
+        ],
+        "length": 1.4,
+        "width": 4.2,
+        "height": 5.8,
+        "operation": "join",
+        "name": "EspStopB",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -20.3,
+          35.1,
+          2.0
+        ],
+        "length": 5.8,
+        "width": 11.8,
+        "height": 3.4,
+        "operation": "join",
+        "name": "SwShelf",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -20.3,
+          35.1,
+          5.4
+        ],
+        "length": 5.8,
+        "width": 1.4,
+        "height": 4.4,
+        "operation": "join",
+        "name": "SwWallBot",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -20.3,
+          45.5,
+          5.4
+        ],
+        "length": 5.8,
+        "width": 1.4,
+        "height": 4.4,
+        "operation": "join",
+        "name": "SwWallTop",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -15.9,
+          35.1,
+          5.4
+        ],
+        "length": 1.4,
+        "width": 11.8,
+        "height": 4.4,
+        "operation": "join",
+        "name": "SwBackstop",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -16.4,
+          37.5,
+          6.2
+        ],
+        "length": 2.5,
+        "width": 7.0,
+        "height": 2.4,
+        "operation": "cut",
+        "name": "SwPinSlot",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 2.0,
+        "name": "Sk_MicSupportPedestal_9"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0.0,
+          58.5
+        ],
+        "radius": 5.0
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0.0,
+          58.5
+        ],
+        "radius": 3.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_MicSupportPedestal_9",
+        "profiles": [
+          {
+            "point": [
+              4.0,
+              58.5
+            ]
+          }
+        ],
+        "distance": 10.5,
+        "operation": "join",
+        "name": "MicSupportPedestal",
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -23.5,
+          -57.2,
+          7.5
+        ],
+        "diameter": 7.8,
+        "height": 5.2,
+        "operation": "cut",
+        "name": "CutAudioJack",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -22.7,
+          -57.2,
+          7.5
+        ],
+        "diameter": 11.2,
+        "height": 1.1,
+        "operation": "cut",
+        "name": "CutAudioJackRecess",
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "targets": [
+          "BottomShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "offset": -69.0,
+        "name": "Sk_CutTpUsbC_10"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          6.2,
+          -8.9
+        ],
+        "p1": [
+          16.4,
+          -4.3
+        ],
+        "radius": 2.25
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_CutTpUsbC_10",
+        "distance": 4.2,
+        "direction": "positive",
+        "operation": "cut",
+        "targets": [
+          "BottomShell"
+        ],
+        "name": "CutTpUsbC"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "offset": -68.7,
+        "name": "Sk_CutTpUsbCRecess_11"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          4.7,
+          -10.3
+        ],
+        "p1": [
+          17.9,
+          -2.9
+        ],
+        "radius": 3.65
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_CutTpUsbCRecess_11",
+        "distance": 1.0,
+        "direction": "positive",
+        "operation": "cut",
+        "targets": [
+          "BottomShell"
+        ],
+        "name": "CutTpUsbCRecess"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "offset": 23.0,
+        "name": "Sk_CutEspUsbC_12"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          35.8,
+          4.8
+        ],
+        "p1": [
+          46.2,
+          9.6
+        ],
+        "radius": 2.35
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_CutEspUsbC_12",
+        "distance": 4.2,
+        "direction": "negative",
+        "operation": "cut",
+        "targets": [
+          "BottomShell"
+        ],
+        "name": "CutEspUsbC"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "offset": 22.7,
+        "name": "Sk_CutEspUsbCRecess_13"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          34.4,
+          3.5
+        ],
+        "p1": [
+          47.6,
+          10.9
+        ],
+        "radius": 3.65
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_CutEspUsbCRecess_13",
+        "distance": 1.0,
+        "direction": "negative",
+        "operation": "cut",
+        "targets": [
+          "BottomShell"
+        ],
+        "name": "CutEspUsbCRecess"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "offset": -23.0,
+        "name": "Sk_CutPowerSwitch_14"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          37.2,
+          5.6
+        ],
+        "p1": [
+          44.8,
+          9.2
+        ],
+        "radius": 1.75
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_CutPowerSwitch_14",
+        "distance": 4.2,
+        "direction": "positive",
+        "operation": "cut",
+        "targets": [
+          "BottomShell"
+        ],
+        "name": "CutPowerSwitch"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "offset": -22.7,
+        "name": "Sk_CutPowerSwitchRecess_15"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          35.5,
+          4.4
+        ],
+        "p1": [
+          46.5,
+          10.4
+        ],
+        "radius": 2.95
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_CutPowerSwitchRecess_15",
+        "distance": 0.9,
+        "direction": "positive",
+        "operation": "cut",
+        "targets": [
+          "BottomShell"
+        ],
+        "name": "CutPowerSwitchRecess"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 13.0,
+        "name": "Sk_TopOuter_16"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -22.5,
+          -68.5
+        ],
+        "p1": [
+          22.5,
+          68.5
+        ],
+        "radius": 5.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_TopOuter_16",
+        "distance": 8.5,
+        "operation": "new",
+        "name": "TopOuter",
+        "body_name": "TopShell"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "TopShell",
+        "edges": [
+          [
+            0.0,
+            -68.5,
+            21.5
+          ]
+        ],
+        "distance": 1.5,
+        "tangent_chain": true,
+        "name": "TopOuterChamfer"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 12.5,
+        "name": "Sk_TopCavity_17"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -20.3,
+          -66.3
+        ],
+        "p1": [
+          20.3,
+          66.3
+        ],
+        "radius": 3.3
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_TopCavity_17",
+        "distance": 7.0,
+        "operation": "cut",
+        "name": "TopCavity",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 12.5,
+        "name": "Sk_TopAlignGroove_18"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -21.45,
+          -67.45
+        ],
+        "p1": [
+          21.45,
+          67.45
+        ],
+        "radius": 4.45
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_TopAlignGroove_18",
+        "distance": 2.1,
+        "operation": "cut",
+        "name": "TopAlignGroove",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 13.15,
+        "name": "Sk_TopBoss_BotCtr_19"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0.0,
+          -62.0
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0.0,
+          -62.0
+        ],
+        "radius": 0.875
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_TopBoss_BotCtr_19",
+        "profiles": [
+          {
+            "point": [
+              1.6375,
+              -62.0
+            ]
+          }
+        ],
+        "distance": 6.35,
+        "operation": "join",
+        "name": "TopBoss_BotCtr",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 13.15,
+        "name": "Sk_TopBoss_MidL_20"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -17.3,
+          -25.5
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -17.3,
+          -25.5
+        ],
+        "radius": 0.875
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_TopBoss_MidL_20",
+        "profiles": [
+          {
+            "point": [
+              -15.6625,
+              -25.5
+            ]
+          }
+        ],
+        "distance": 6.35,
+        "operation": "join",
+        "name": "TopBoss_MidL",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 13.15,
+        "name": "Sk_TopBoss_MidR_21"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          17.3,
+          -25.5
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          17.3,
+          -25.5
+        ],
+        "radius": 0.875
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_TopBoss_MidR_21",
+        "profiles": [
+          {
+            "point": [
+              18.9375,
+              -25.5
+            ]
+          }
+        ],
+        "distance": 6.35,
+        "operation": "join",
+        "name": "TopBoss_MidR",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 13.15,
+        "name": "Sk_TopBoss_TopL_22"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -16.5,
+          59.0
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -16.5,
+          59.0
+        ],
+        "radius": 0.875
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_TopBoss_TopL_22",
+        "profiles": [
+          {
+            "point": [
+              -14.8625,
+              59.0
+            ]
+          }
+        ],
+        "distance": 6.35,
+        "operation": "join",
+        "name": "TopBoss_TopL",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 13.15,
+        "name": "Sk_TopBoss_TopR_23"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          16.5,
+          59.0
+        ],
+        "radius": 2.4
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          16.5,
+          59.0
+        ],
+        "radius": 0.875
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_TopBoss_TopR_23",
+        "profiles": [
+          {
+            "point": [
+              18.1375,
+              59.0
+            ]
+          }
+        ],
+        "distance": 6.35,
+        "operation": "join",
+        "name": "TopBoss_TopR",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -19.7,
+          -12.5,
+          12.7
+        ],
+        "length": 2.4,
+        "width": 4.0,
+        "height": 6.8,
+        "operation": "join",
+        "name": "TopHoldBL",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          17.3,
+          -12.5,
+          12.7
+        ],
+        "length": 2.4,
+        "width": 4.0,
+        "height": 6.8,
+        "operation": "join",
+        "name": "TopHoldBR",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -19.7,
+          16.0,
+          12.7
+        ],
+        "length": 2.4,
+        "width": 4.0,
+        "height": 6.8,
+        "operation": "join",
+        "name": "TopHoldTL",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          17.3,
+          16.0,
+          12.7
+        ],
+        "length": 2.4,
+        "width": 4.0,
+        "height": 6.8,
+        "operation": "join",
+        "name": "TopHoldTR",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -14.8,
+          -46.5,
+          10.6
+        ],
+        "length": 7.0,
+        "width": 3.0,
+        "height": 8.9,
+        "operation": "join",
+        "name": "DacHoldDown",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          7.8,
+          -49.5,
+          9.0
+        ],
+        "length": 7.0,
+        "width": 3.0,
+        "height": 10.5,
+        "operation": "join",
+        "name": "TpHoldDown",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 16.3,
+        "name": "Sk_MicCollar_24"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0.0,
+          58.5
+        ],
+        "radius": 8.8
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0.0,
+          58.5
+        ],
+        "radius": 7.3
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_MicCollar_24",
+        "profiles": [
+          {
+            "point": [
+              8.05,
+              58.5
+            ]
+          }
+        ],
+        "distance": 3.2,
+        "operation": "join",
+        "name": "MicCollar",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -3.8,
+          49.2,
+          16.0
+        ],
+        "length": 7.6,
+        "width": 3.0,
+        "height": 3.1,
+        "operation": "cut",
+        "name": "MicWireNotch",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          58.5,
+          19.0
+        ],
+        "diameter": 2.2,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "MicHoleCenter",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          4.0,
+          58.5,
+          19.0
+        ],
+        "diameter": 1.6,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "MicHole_0",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          2.0,
+          61.9641,
+          19.0
+        ],
+        "diameter": 1.6,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "MicHole_1",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -2.0,
+          61.9641,
+          19.0
+        ],
+        "diameter": 1.6,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "MicHole_2",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -4.0,
+          58.5,
+          19.0
+        ],
+        "diameter": 1.6,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "MicHole_3",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -2.0,
+          55.0359,
+          19.0
+        ],
+        "diameter": 1.6,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "MicHole_4",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          2.0,
+          55.0359,
+          19.0
+        ],
+        "diameter": 1.6,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "MicHole_5",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 19.0,
+        "name": "Sk_CutLedSlot_25"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -8.0,
+          39.7
+        ],
+        "p1": [
+          8.0,
+          42.3
+        ],
+        "radius": 1.25
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_CutLedSlot_25",
+        "distance": 3.0,
+        "operation": "cut",
+        "name": "CutLedSlot",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 19.4,
+        "name": "Sk_CutLedSeat_26"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -9.2,
+          38.7
+        ],
+        "p1": [
+          9.2,
+          43.3
+        ],
+        "radius": 1.6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_CutLedSeat_26",
+        "distance": 1.0,
+        "operation": "cut",
+        "name": "CutLedSeat",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          13.5,
+          19.0
+        ],
+        "diameter": 18.8,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "CutBtn_Ptt",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -10.0,
+          -6.5,
+          19.0
+        ],
+        "diameter": 11.8,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "CutBtn_Pin",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          10.0,
+          -6.5,
+          19.0
+        ],
+        "diameter": 11.8,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "CutBtn_Cancel",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 21.05,
+        "name": "Sk_GripGroove_0_27"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -11.0,
+          -33.7
+        ],
+        "p1": [
+          11.0,
+          -32.3
+        ],
+        "radius": 0.65
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_GripGroove_0_27",
+        "distance": 0.8,
+        "operation": "cut",
+        "name": "GripGroove_0",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 21.05,
+        "name": "Sk_GripGroove_1_28"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -11.0,
+          -38.7
+        ],
+        "p1": [
+          11.0,
+          -37.3
+        ],
+        "radius": 0.65
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_GripGroove_1_28",
+        "distance": 0.8,
+        "operation": "cut",
+        "name": "GripGroove_1",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 21.05,
+        "name": "Sk_GripGroove_2_29"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -11.0,
+          -43.7
+        ],
+        "p1": [
+          11.0,
+          -42.3
+        ],
+        "radius": 0.65
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_GripGroove_2_29",
+        "distance": 0.8,
+        "operation": "cut",
+        "name": "GripGroove_2",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          4.9,
+          -53.0,
+          19.0
+        ],
+        "diameter": 1.8,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "TpLedRedTop",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          4.9,
+          -49.5,
+          19.0
+        ],
+        "diameter": 1.8,
+        "height": 3.0,
+        "operation": "cut",
+        "name": "TpLedBlueTop",
+        "targets": [
+          "TopShell"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 10.8,
+        "name": "Sk_SwitchPlateBase_30"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -19.9,
+          -21.9
+        ],
+        "p1": [
+          19.9,
+          29.3
+        ],
+        "radius": 2.0
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_SwitchPlateBase_30",
+        "distance": 1.8,
+        "operation": "new",
+        "name": "SwitchPlateBase",
+        "body_name": "SwitchPlate"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -20.4,
+          23.3,
+          10.3
+        ],
+        "length": 5.0,
+        "width": 6.5,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "PlateNotch_NW",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          15.4,
+          23.3,
+          10.3
+        ],
+        "length": 5.0,
+        "width": 6.5,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "PlateNotch_NE",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -20.4,
+          -22.4,
+          10.3
+        ],
+        "length": 5.0,
+        "width": 6.0,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "PlateNotch_SW",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          15.4,
+          -22.4,
+          10.3
+        ],
+        "length": 5.0,
+        "width": 6.0,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "PlateNotch_SE",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -4.6,
+          8.9,
+          12.6
+        ],
+        "length": 9.2,
+        "width": 9.2,
+        "height": 1.6,
+        "operation": "join",
+        "name": "SwRim_Ptt",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -3.2,
+          10.3,
+          12.0
+        ],
+        "length": 6.4,
+        "width": 6.4,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "SwPocket_Ptt",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -5.0,
+          10.7,
+          12.0
+        ],
+        "length": 10.0,
+        "width": 5.6,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "SwLegs_Ptt",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -14.6,
+          -11.1,
+          12.6
+        ],
+        "length": 9.2,
+        "width": 9.2,
+        "height": 1.6,
+        "operation": "join",
+        "name": "SwRim_Pin",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -13.2,
+          -9.7,
+          12.0
+        ],
+        "length": 6.4,
+        "width": 6.4,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "SwPocket_Pin",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          -15.0,
+          -9.3,
+          12.0
+        ],
+        "length": 10.0,
+        "width": 5.6,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "SwLegs_Pin",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          5.4,
+          -11.1,
+          12.6
+        ],
+        "length": 9.2,
+        "width": 9.2,
+        "height": 1.6,
+        "operation": "join",
+        "name": "SwRim_Cancel",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          6.8,
+          -9.7,
+          12.0
+        ],
+        "length": 6.4,
+        "width": 6.4,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "SwPocket_Cancel",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "corner": [
+          5.0,
+          -9.3,
+          12.0
+        ],
+        "length": 10.0,
+        "width": 5.6,
+        "height": 2.8,
+        "operation": "cut",
+        "name": "SwLegs_Cancel",
+        "targets": [
+          "SwitchPlate"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          13.5,
+          17.0
+        ],
+        "diameter": 21.6,
+        "height": 1.6,
+        "operation": "new",
+        "name": "BtnPTT_Flange",
+        "body_name": "BtnPTT"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          13.5,
+          18.6
+        ],
+        "diameter": 18.0,
+        "height": 4.5,
+        "operation": "join",
+        "name": "BtnPTT_Stem",
+        "targets": [
+          "BtnPTT"
+        ]
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "BtnPTT",
+        "edges": [
+          [
+            9.0,
+            13.5,
+            23.1
+          ]
+        ],
+        "distance": 0.7,
+        "tangent_chain": true,
+        "name": "BtnPTT_TopChamfer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          13.5,
+          16.9
+        ],
+        "diameter": 3.9,
+        "height": 0.5,
+        "operation": "cut",
+        "name": "BtnPTT_PlungerDimple",
+        "targets": [
+          "BtnPTT"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          13.5,
+          22.55
+        ],
+        "diameter": 11.5,
+        "height": 0.8,
+        "operation": "cut",
+        "name": "BtnPTT_Dish",
+        "targets": [
+          "BtnPTT"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          0.0,
+          13.5,
+          22.55
+        ],
+        "diameter": 2.2,
+        "height": 0.55,
+        "operation": "join",
+        "name": "BtnPTT_Pip",
+        "targets": [
+          "BtnPTT"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -10.0,
+          -6.5,
+          17.0
+        ],
+        "diameter": 14.6,
+        "height": 1.6,
+        "operation": "new",
+        "name": "BtnPin_Flange",
+        "body_name": "BtnPin"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -10.0,
+          -6.5,
+          18.6
+        ],
+        "diameter": 11.0,
+        "height": 4.5,
+        "operation": "join",
+        "name": "BtnPin_Stem",
+        "targets": [
+          "BtnPin"
+        ]
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "BtnPin",
+        "edges": [
+          [
+            -4.5,
+            -6.5,
+            23.1
+          ]
+        ],
+        "distance": 0.5,
+        "tangent_chain": true,
+        "name": "BtnPin_TopChamfer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          -10.0,
+          -6.5,
+          16.9
+        ],
+        "diameter": 3.9,
+        "height": 0.5,
+        "operation": "cut",
+        "name": "BtnPin_PlungerDimple",
+        "targets": [
+          "BtnPin"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          10.0,
+          -6.5,
+          17.0
+        ],
+        "diameter": 14.6,
+        "height": 1.6,
+        "operation": "new",
+        "name": "BtnCancel_Flange",
+        "body_name": "BtnCancel"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          10.0,
+          -6.5,
+          18.6
+        ],
+        "diameter": 11.0,
+        "height": 4.5,
+        "operation": "join",
+        "name": "BtnCancel_Stem",
+        "targets": [
+          "BtnCancel"
+        ]
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "body": "BtnCancel",
+        "edges": [
+          [
+            15.5,
+            -6.5,
+            23.1
+          ]
+        ],
+        "distance": 0.5,
+        "tangent_chain": true,
+        "name": "BtnCancel_TopChamfer"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "base": [
+          10.0,
+          -6.5,
+          16.9
+        ],
+        "diameter": 3.9,
+        "height": 0.5,
+        "operation": "cut",
+        "name": "BtnCancel_PlungerDimple",
+        "targets": [
+          "BtnCancel"
+        ]
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 19.55,
+        "name": "Sk_LedDiffFlange_31"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -9.0,
+          38.9
+        ],
+        "p1": [
+          9.0,
+          43.1
+        ],
+        "radius": 1.4
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_LedDiffFlange_31",
+        "distance": 0.8,
+        "operation": "new",
+        "name": "LedDiffFlange",
+        "body_name": "LedDiffuser"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "offset": 20.35,
+        "name": "Sk_LedDiffLens_32"
+      }
+    },
+    {
+      "command": "sketch.rectangle.rounded",
+      "params": {
+        "p0": [
+          -7.85,
+          39.85
+        ],
+        "p1": [
+          7.85,
+          42.15
+        ],
+        "radius": 1.1
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "sketch": "Sk_LedDiffLens_32",
+        "distance": 1.1,
+        "operation": "join",
+        "name": "LedDiffLens",
+        "targets": [
+          "LedDiffuser"
+        ]
+      }
+    },
+    {
+      "command": "body.print_face",
+      "params": {
+        "body": "BottomShell",
+        "point": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "command": "body.print_face",
+      "params": {
+        "body": "TopShell",
+        "point": [
+          0.0,
+          -30.0,
+          21.5
+        ]
+      }
+    },
+    {
+      "command": "body.print_face",
+      "params": {
+        "body": "SwitchPlate",
+        "point": [
+          0.0,
+          0.0,
+          10.8
+        ]
+      }
+    },
+    {
+      "command": "body.print_face",
+      "params": {
+        "body": "BtnPTT",
+        "point": [
+          6.0,
+          13.5,
+          17.0
+        ]
+      }
+    },
+    {
+      "command": "body.print_face",
+      "params": {
+        "body": "BtnPin",
+        "point": [
+          -6.0,
+          -6.5,
+          17.0
+        ]
+      }
+    },
+    {
+      "command": "body.print_face",
+      "params": {
+        "body": "BtnCancel",
+        "point": [
+          14.0,
+          -6.5,
+          17.0
+        ]
+      }
+    },
+    {
+      "command": "body.print_face",
+      "params": {
+        "body": "LedDiffuser",
+        "point": [
+          0.0,
+          41.0,
+          19.55
+        ]
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "BottomShell"
+        ],
+        "color": "#252932",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.55,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "TopShell"
+        ],
+        "color": "#2F3542",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.5,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "SwitchPlate"
+        ],
+        "color": "#4B5563",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "BtnPTT"
+        ],
+        "color": "#FF5A36",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "BtnPin"
+        ],
+        "color": "#3B82F6",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "BtnCancel"
+        ],
+        "color": "#9CA3AF",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.45,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "LedDiffuser"
+        ],
+        "color": "#E5F4FF",
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.2,
+          "dielectric_ior": 1.49
+        }
+      }
+    }
+  ]
+}

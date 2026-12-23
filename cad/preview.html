@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGVoice Remote — 3D Printed Case (SolidCraft)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    padding: 10px 12px;
+  }
+  .kpi .label {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi .val {
+    font-size: 15px;
+    font-weight: 650;
+    margin-top: 2px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .shot {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #e7ecf2;
+  }
+  .shot.tall img {
+    max-height: 300px;
+    object-fit: contain;
+    background: #e7ecf2;
+  }
+  .shot .cap {
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.35;
+    border-top: 1px solid var(--border, #e2e8f0);
+  }
+  .shot .cap strong {
+    display: block;
+    font-size: 12.5px;
+    margin-bottom: 1px;
+  }
+  .shot .cap span {
+    color: var(--muted-foreground, #64748b);
+  }
+  .legend {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: var(--radius, 10px);
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12px;
+  }
+  .dot-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.18);
+  }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="label">Outer Size</div>
+      <div class="val">137 × 45 × 21.5 mm</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Printable Parts</div>
+      <div class="val">7 bodies (0 supports)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Est. Weight</div>
+      <div class="val">~62 g (PLA/PETG)</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Fasteners</div>
+      <div class="val">5× M2 × 10 mm</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="shot">
+      <img src="/Users/hanif/.t3/projects/agvoice-remote/cad/renders/01_hero_iso.png" alt="Hero Isometric View">
+      <div class="cap">
+        <strong>1. Exterior Isometric</strong>
+        <span>PTT (orange), Pin/Live Chat (blue), Cancel/Mode (gray), RGB status bar &amp; 7-hole mic grille</span>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="/Users/hanif/.t3/projects/agvoice-remote/cad/renders/04_xray_assembly.png" alt="X-Ray Assembly View">
+      <div class="cap">
+        <strong>2. X-Ray Internal Fit Check</strong>
+        <span>All 7 hardware modules seated cleanly with dedicated force-absorbing backstops</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="shot tall">
+      <img src="/Users/hanif/.t3/projects/agvoice-remote/cad/renders/02_front_face.png" alt="Front Face">
+      <div class="cap">
+        <strong>3. Front Face</strong>
+        <span>Thumb layout, grip ribs &amp; TP4056 LEDs</span>
+      </div>
+    </div>
+    <div class="shot tall">
+      <img src="/Users/hanif/.t3/projects/agvoice-remote/cad/renders/06_internal_layout.png" alt="Internal Layout">
+      <div class="cap">
+        <strong>4. Internal Floorplan</strong>
+        <span>DAC + TP4056 + LiPo + ESP32-S3 + Mic</span>
+      </div>
+    </div>
+    <div class="shot tall">
+      <img src="/Users/hanif/.t3/projects/agvoice-remote/cad/renders/07_back_face.png" alt="Back Face">
+      <div class="cap">
+        <strong>5. Back Face</strong>
+        <span>Clean back with 5× M2 counterbores</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="shot">
+      <img src="/Users/hanif/.t3/projects/agvoice-remote/cad/renders/05_section_center.png" alt="Center Cross Section">
+      <div class="cap">
+        <strong>6. Center Cross-Section (X = 0)</strong>
+        <span>SwitchPlate isolates LiPo pouch from 6×6mm tactile switches; INMP441 flush against grille</span>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="/Users/hanif/.t3/projects/agvoice-remote/cad/renders/08_side_left.png" alt="Left Side Ports">
+      <div class="cap">
+        <strong>7. Left Side Wall (Audio Jack + Power Switch)</strong>
+        <span>Sideways 3.5mm stereo jack (GY-PCM5102 lower-left) + SS12D00 power switch (upper-left)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="dot-item"><span class="dot" style="background:#7C3AED"></span>GY-PCM5102 DAC (bottom-left)</span>
+    <span class="dot-item"><span class="dot" style="background:#2563EB"></span>TP4056 Charger (bottom-right)</span>
+    <span class="dot-item"><span class="dot" style="background:#D1D5DB"></span>PH 603048 LiPo Bay (52×33×8.8mm)</span>
+    <span class="dot-item"><span class="dot" style="background:#111827"></span>ESP32-S3 Super Mini (right USB-C)</span>
+    <span class="dot-item"><span class="dot" style="background:#F59E0B"></span>SS-12D00G3 Power Switch (left)</span>
+    <span class="dot-item"><span class="dot" style="background:#059669"></span>INMP441 MEMS Mic (top grille)</span>
+  </div>
+</div>
+</body>
+</html>
