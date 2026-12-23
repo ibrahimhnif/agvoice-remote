@@ -898,12 +898,12 @@ add_pad("J2", "2", "BATT_ADC",  -5.0,  41.8, 1.7, 1.9, shape="rect", drill=0.0, 
 jumpers.append(Jumper("J2", "BATT_ADC", -9.9, 41.8, -5.0, 41.8, "Wire/0R: BATT_ADC hops over DAC_BCK (solder BEFORE U1)"))
 
 add_pad("J3", "1", "3V3",        9.68, 24.5, 1.8, 2.0, shape="rect", drill=0.0, label="J3.1")
-add_pad("J3", "2", "3V3",       16.45, 24.5, 1.4, 2.0, shape="rect", drill=0.0, label="J3.2")
-jumpers.append(Jumper("J3", "3V3", 9.68, 24.5, 16.45, 24.5, "Wire bridge: 3V3 hops over GND & 5V"))
+add_pad("J3", "2", "3V3",       16.35, 24.5, 1.3, 2.0, shape="rect", drill=0.0, label="J3.2")
+jumpers.append(Jumper("J3", "3V3", 9.68, 24.5, 16.35, 24.5, "Wire bridge: 3V3 hops over GND & 5V"))
 
-add_pad("J4", "1", "OUT_P",    -17.7, -16.8, 1.6, 2.2, shape="rect", drill=0.0, label="J4.1")
+add_pad("J4", "1", "OUT_P",    -17.55, -16.8, 1.4, 2.2, shape="rect", drill=0.0, label="J4.1")
 add_pad("J4", "2", "OUT_P",      0.5, -16.8, 1.8, 2.2, shape="rect", drill=0.0, label="J4.2")
-jumpers.append(Jumper("J4", "OUT_P", -17.7, -16.8, 0.5, -16.8, "Wire bridge: OUT+ from TP4056 to left rail"))
+jumpers.append(Jumper("J4", "OUT_P", -17.55, -16.8, 0.5, -16.8, "Wire bridge: OUT+ from TP4056 to left rail"))
 
 add_pad("J5", "1", "DAC_BCK",  -14.3, -21.0, 1.4, 1.9, shape="rect", drill=0.0, label="J5.1")
 add_pad("J5", "2", "DAC_BCK",   -5.89, -21.0, 1.6, 1.9, shape="rect", drill=0.0, label="J5.2")
@@ -928,9 +928,9 @@ add_track("VBAT_SW", [P("SW_PWR", "1"), (-13.0, 42.5), P("R1", "1")], width=SIG_
 add_track("BATT_ADC", [P("R2", "2"), P("R1", "2"), (-9.4, 43.5), P("J2", "1")], width=SIG_W)
 add_track("BATT_ADC", [P("J2", "2"), (9.68, 41.8), P("U1", "GPIO1")], width=SIG_W)
 
-# 5. OUT_P (U3.OUT+ -> J4.2; J4.1 -> left edge X=-17.7 -> SW_PWR.2)
+# 5. OUT_P (U3.OUT+ -> J4.2; J4.1 -> left edge X=-17.55 -> SW_PWR.2)
 add_track("OUT_P", [P("U3", "OUT+"), (4.0, -21.0), (0.5, -18.5), P("J4", "2")], width=1.0)
-add_track("OUT_P", [P("J4", "1"), (-17.7, 36.5), P("SW_PWR", "2")], width=0.90)
+add_track("OUT_P", [P("J4", "1"), (-17.55, 36.5), P("SW_PWR", "2")], width=0.80)
 
 # 6. 5V Rail (D1.K -> J1.1 -> J1.2 -> U1.5V -> C1.1; AND D1.K -> X=-15.9 -> U2.VIN)
 add_track("5V", [P("D1", "K"), P("J1", "1")], width=1.0)
@@ -966,23 +966,26 @@ add_track("BTN_CANCEL", [
 ], width=SIG_W)
 add_track("BTN_CANCEL", [P("BTN3", "1"), P("BTN3", "2")], width=SIG_W)
 
-# 9. 3V3 Rail (U1.3V3 -> J3.1 -> J3.2 -> X=+16.5 -> Y=+49.0 -> J_MIC.5)
+# 9. 3V3 Rail (U1.3V3 -> J3.1 -> J3.2 -> X=+16.35 -> Y=+49.0 -> J_MIC.5)
 add_track("3V3", [P("U1", "3V3"), P("J3", "1")], width=SIG_W)
-add_track("3V3", [P("J3", "2"), (16.50, 49.0), (4.60, 49.0), P("J_MIC", "5")], width=0.60)
+add_track("3V3", [P("J3", "2"), (16.35, 49.0), (4.60, 49.0), P("J_MIC", "5")], width=0.55)
 
-# 10. GND Backbone (all explicit T-junction nodes for 100% net connectivity!)
+# 10. GND Backbone (all explicit T-junction nodes, chamfered inside R3.2 corner, zero 180° backtracks!)
 add_track("GND", [
     P("R2", "1"), (-13.0, 55.6), (-5.56, 55.6), P("J_MIC", "1")
-], width=0.80)
+], width=0.75)
 add_track("GND", [
-    (-5.56, 55.6), (18.05, 55.6), (18.05, -8.75), (18.05, -31.0), P("U3", "OUT-")
-], width=0.80)
+    (-5.56, 55.6), (15.50, 55.6), (17.80, 53.30), (17.80, -8.75), (17.80, -31.0), P("U3", "OUT-")
+], width=0.70)
 
 add_track("GND", [
     P("U1", "GND"), (12.22, 20.5), (10.8, 18.0), P("C1", "2")
 ], width=0.90)
 add_track("GND", [
-    P("C1", "2"), (10.8, 7.0), (15.4, 3.0), (15.4, -8.75), P("BTN3", "4"), (18.05, -8.75)
+    P("C1", "2"), (10.8, 7.0), (15.4, 3.0), (15.4, -8.75), P("BTN3", "4")
+], width=0.90)
+add_track("GND", [
+    (15.4, -8.75), (17.80, -8.75)
 ], width=0.90)
 
 add_track("GND", [P("BTN1", "3"), P("BTN1", "4")], width=0.85)
@@ -1118,14 +1121,47 @@ def run_drc() -> List[str]:
             if d < 0.45:
                 errors.append(f"MH-TRK CLR {d:.2f}mm: {mname} vs {net} {a1}->{a2}")
 
-    # 7. Board edge clearance
+    # 7. Exact rounded-rectangle board edge clearance (includes all 4 R=3.2 corner arcs!)
+    def dist_to_rounded_edge(px: float, py: float) -> float:
+        hx, hy = PCB_W / 2.0, PCB_L / 2.0
+        ax, ay = abs(px), abs(py)
+        ix, iy = hx - PCB_R, hy - PCB_R
+        if ax > ix and ay > iy:
+            return PCB_R - math.hypot(ax - ix, ay - iy)
+        return min(hx - ax, hy - ay)
+
     for p in pads:
-        if abs(p.x) + p.w / 2.0 > PCB_W / 2.0 - 0.35 or abs(p.y) + p.h / 2.0 > PCB_L / 2.0 - 0.35:
-            errors.append(f"PAD NEAR EDGE: {p.ref}.{p.num} at ({p.x}, {p.y})")
-    for net, w, a1, a2 in segs:
-        for pt in (a1, a2):
-            if abs(pt[0]) + w / 2.0 > PCB_W / 2.0 - 0.35 or abs(pt[1]) + w / 2.0 > PCB_L / 2.0 - 0.35:
-                errors.append(f"TRK NEAR EDGE: {net} at {pt}")
+        # Check all 4 pad corners against exact rounded outline
+        hw, hh = p.w / 2.0, p.h / 2.0
+        for sx in (-hw, hw):
+            for sy in (-hh, hh):
+                clr = dist_to_rounded_edge(p.x + sx, p.y + sy)
+                if clr < 0.70:
+                    errors.append(f"PAD NEAR OUTLINE ({clr:.2f}mm): {p.ref}.{p.num} at ({p.x}, {p.y})")
+                    break
+            else:
+                continue
+            break
+
+    for t in tracks:
+        for k in range(len(t.pts) - 1):
+            a1, a2 = t.pts[k], t.pts[k + 1]
+            steps = max(2, int(math.ceil(math.hypot(a2[0]-a1[0], a2[1]-a1[1]) / 0.5)))
+            for s in range(steps + 1):
+                u = s / steps
+                px = a1[0] + u * (a2[0] - a1[0])
+                py = a1[1] + u * (a2[1] - a1[1])
+                clr = dist_to_rounded_edge(px, py) - t.width / 2.0
+                if clr < 0.70:
+                    errors.append(f"TRK NEAR OUTLINE ({clr:.2f}mm): {t.net} at ({px:.2f}, {py:.2f})")
+                    break
+        # Check for 180-degree self-overlapping backtracks (confuses CAM contour offsetters!)
+        for k in range(len(t.pts) - 2):
+            v1 = (t.pts[k+1][0] - t.pts[k][0], t.pts[k+1][1] - t.pts[k][1])
+            v2 = (t.pts[k+2][0] - t.pts[k+1][0], t.pts[k+2][1] - t.pts[k+1][1])
+            l1, l2 = math.hypot(*v1), math.hypot(*v2)
+            if l1 > 1e-4 and l2 > 1e-4 and (v1[0]*v2[0] + v1[1]*v2[1]) / (l1*l2) < -0.95:
+                errors.append(f"TRK 180-BACKTRACK: {t.net} {t.pts[k]}->{t.pts[k+1]}->{t.pts[k+2]}")
 
     # 8. Net connectivity check (Union-Find over pads + track endpoints + jumpers)
     nets: Dict[str, List[Pad]] = {}
