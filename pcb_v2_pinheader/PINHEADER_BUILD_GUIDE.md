@@ -55,8 +55,8 @@ Buka peta dua sisi [`preview_pcb_v21_pinheader.png`](./preview_pcb_v21_pinheader
 3. **Tancep 3× Tactile Switch (`6×6×5mm`) & Slide Switch `SS12D00` dari sisi ATAS** → balik papan → solder dari sisi BAWAH → potong kaki rata pakai tang potong (*flush cutter*).
 4. **Pasang Pin Header standar `2.54 mm`** dari sisi ATAS untuk:
    - **`U1` (ESP32-S3 Super Mini)** — USB-C hadap KANAN (`→`)
-   - **`U2` (GY-PCM5102)** — Jack 3.5 mm hadap KIRI (`←`), **plus 2 pin di lubang `XSMT` & `A3V3`** (otomatis unmute di PCB!)
-   - **`U3` (TP4056)** — USB-C hadap BAWAH (`↓`)
+   - **`U2` (GY-PCM5102)** — Jack 3.5 mm hadap KIRI (`←`), 6 pin I2S utama (`SCK → GND` udah otomatis di PCB!). *(Jumper `XSMT (pin 3) ↔ A3V3 (pin 5)` langsung pakai 1 kawat kecil `5 mm` di atas board ungu `GY-PCM5102`-nya sendiri supaya aman dari beda posisi antar clone!)*
+   - **`U3` (TP4056 HW-373)** — USB-C hadap BAWAH (`↓`), jarak lubang fisik **`3.5 / 7.0 / 3.5 mm` (`14.0 mm` total span `OUT+..OUT-`)**!
    - **`J_MIC` (`INMP441 5P`)** — kiri → kanan: `GND, SD, WS, SCK, 3V3`
    - Solder semua pin header di sisi BAWAH → potong ujung pin rata → taruh modul di atas pin header → solder pin di atas modul!
 5. **Baterai, Mic & Flash Firmware v2.1:**

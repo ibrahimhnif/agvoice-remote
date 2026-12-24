@@ -223,7 +223,7 @@ add_tactile_th("BTN2", "PIN (Blue)",   "BTN_PIN",    -4.0,  -6.5, "#3182ce")
 add_tactile_th("BTN3", "CNCL (Gray)",  "BTN_CANCEL", +9.2,  -6.5, "#718096")
 
 # 8. U2: GY-PCM5102 Aliot Purple DAC on standard 2.54mm male pin headers (3.5mm jack facing LEFT -X)
-# Shifted +0.45mm right so OUT_P routes cleanly up the far-left edge around the bottom (ELIMINATES 18mm OUT_P jumper!)
+# 6-pin I2S header verified 100% physical match! (Bridge XSMT<->A3V3 directly on the purple DAC module to avoid clone offset!)
 DAC_Y_HDR = -25.0
 dac_pins = [
     ("VIN", "5V"),
@@ -233,29 +233,26 @@ dac_pins = [
     ("BCK", "DAC_BCK"),
     ("SCK", "GND"),
 ]
-modules.append(ModuleBox("U2", "GY-PCM5102 (Pin Header, <- 3.5mm)", -17.75, -55.5, -0.75, -23.5, "#6b46c1", "TOP"))
+modules.append(ModuleBox("U2", "GY-PCM5102 (6P Header, <- 3.5mm)", -17.75, -55.5, -0.75, -23.5, "#6b46c1", "TOP"))
 for i, (pin_name, net) in enumerate(dac_pins):
     px = -15.60 + i * 2.54  # -15.60(VIN), -13.06(GND), -10.52(LCK), -7.98(DIN), -5.44(BCK), -2.90(SCK=GND)
     add_pad("U2", pin_name, net, px, DAC_Y_HDR, 1.60, 2.45, shape="oval", drill=1.0, label=pin_name)
-# Auto-unmute bridge XSMT <-> A3V3 (2 header pins poked from top -> soldered on bottom!)
-add_pad("U2", "XSMT", "DAC_XSMT", -1.85, -31.5,  1.95, 1.95, shape="oval", drill=1.0, label="XSMT")
-add_pad("U2", "A3V3", "DAC_XSMT", -1.85, -36.58, 1.95, 1.95, shape="oval", drill=1.0, label="A3V3")
 
-# 9. U3: TP4056 Type-C Charger on 4 header pins / solid wire pins (USB-C facing BOTTOM -Y)
+# 9. U3: TP4056 Type-C Charger (HW-373 V1.2.1 — measured physical pitch: OUT+..OUT- = 14.0mm, B+..B- = 7.0mm, 3.5/7.0/3.5mm!)
 TP_Y_HDR = -31.0
 tp_pads = [
-    ("OUT+", "OUT_P",  4.0),
-    ("B+",   "BATT_P", 7.8),
-    ("B-",   "BATT_N", 12.0),
-    ("OUT-", "GND",   15.8),
+    ("OUT+", "OUT_P",   2.90),  # 9.9 - 7.0
+    ("B+",   "BATT_P",  6.40),  # 9.9 - 3.5
+    ("B-",   "BATT_N", 13.40),  # 9.9 + 3.5
+    ("OUT-", "GND",    16.90),  # 9.9 + 7.0
 ]
 modules.append(ModuleBox("U3", "TP4056 USB-C (v)", 1.3, -55.5, 18.5, -29.5, "#2c5282", "TOP"))
 for pin_name, net, px in tp_pads:
-    add_pad("U3", pin_name, net, px, TP_Y_HDR, 2.35, 2.65, shape="oval", drill=1.0, label=pin_name)
+    add_pad("U3", pin_name, net, px, TP_Y_HDR, 2.20, 2.65, shape="oval", drill=1.0, label=pin_name)
 
-# J_BAT: Through-hole 1.0mm strain-relief LiPo wire holes (poke battery +/- wires in & solder on B.Cu!)
-add_pad("J_BAT", "+", "BATT_P",  7.8, -25.2, 2.6, 2.6, shape="oval", drill=1.0, label="BAT+")
-add_pad("J_BAT", "-", "BATT_N", 12.0, -25.2, 2.6, 2.6, shape="oval", drill=1.0, label="BAT-")
+# J_BAT: Through-hole 1.0mm strain-relief LiPo wire holes (aligned above B+/B-, clear of MH_MR at +15.6,-23.0!)
+add_pad("J_BAT", "+", "BATT_P",  6.40, -25.2, 2.5, 2.5, shape="oval", drill=1.0, label="BAT+")
+add_pad("J_BAT", "-", "BATT_N", 12.20, -25.8, 2.5, 2.5, shape="oval", drill=1.0, label="BAT-")
 
 # 10. ONLY 1 SINGLE TINY 6.5mm WIRE JUMPER ON THE ENTIRE 1-LAYER BOARD!! (Cut from 5 -> 1!)
 # Flash firmware with: pio run -e esp32s3_v21_pinheader -t upload (uses DAC=8,9,10 and BTN=11,12,13!)
@@ -272,10 +269,9 @@ add_track("MIC_SD",  [P("U1", "GPIO6"), P("J_MIC", "2")], width=SIG_W)
 add_track("MIC_WS",  [P("U1", "GPIO5"), P("J_MIC", "3")], width=SIG_W)
 add_track("MIC_SCK", [P("U1", "GPIO4"), P("J_MIC", "4")], width=SIG_W)
 
-# 2. Battery B+/B- & DAC XSMT unmute
+# 2. Battery B+/B- (aligned to measured HW-373 3.5 / 7.0 / 3.5 mm pad spacing!)
 add_track("BATT_P",   [P("U3", "B+"),   P("J_BAT", "+")], width=PWR_W)
-add_track("BATT_N",   [P("U3", "B-"),   P("J_BAT", "-")], width=PWR_W)
-add_track("DAC_XSMT", [P("U2", "XSMT"), P("U2", "A3V3")], width=SIG_W)
+add_track("BATT_N",   [P("U3", "B-"),   (13.40, -28.0), P("J_BAT", "-")], width=PWR_W)
 
 # 3. VBAT_SW (SW_PWR.1 -> D1.A & R1.1)
 add_track("VBAT_SW", [P("SW_PWR", "1"), (-13.2, 39.04), P("D1", "A")], width=1.0)
@@ -288,7 +284,7 @@ add_track("BATT_ADC", [
 
 # 5. OUT_P (ZERO JUMPER! Routes around bottom of U3/U2 above MH_BC, straight up far-left edge to SW_PWR.2!)
 add_track("OUT_P", [
-    P("U3", "OUT+"), (4.0, -49.6), (-17.55, -49.6), (-17.55, 36.5), P("SW_PWR", "2")
+    P("U3", "OUT+"), (2.90, -49.6), (-17.55, -49.6), (-17.55, 36.5), P("SW_PWR", "2")
 ], width=0.80)
 
 # 6. 5V Rail (ZERO JUMPER! D1.K -> straight across U1 interior -> U1.5V -> C1.1 AND straight down left -> U2.VIN!)
@@ -334,7 +330,7 @@ add_track("GND", [
     P("R2", "1"), (-12.8, 55.6), (-5.56, 55.6), P("J_MIC", "1")
 ], width=0.75)
 add_track("GND", [
-    (-5.56, 55.6), (15.50, 55.6), (17.80, 53.30), (17.80, -8.75), (17.80, -31.0), P("U3", "OUT-")
+    (-5.56, 55.6), (15.50, 55.6), (17.80, 53.30), (17.80, -8.75), (17.80, -28.5), P("U3", "OUT-")
 ], width=0.65)
 
 add_track("GND", [
@@ -869,9 +865,10 @@ def write_dual_preview_svg(path: str) -> None:
         ("6. Poke LiPo +/- wires into BAT+/BAT- -> solder BOT", "#e2e8f0", 10, False),
         ("7. Flash: pio run -e esp32s3_v21_pinheader -t upload", "#4ade80", 9.8, True),
         ("", "#fff", 8, False),
-        ("AUTO-BRIDGED ON PCB (ZERO EXTRA WIRES)", "#a78bfa", 11.5, True),
+        ("NOTES (VERIFIED PHYSICAL FIT)", "#a78bfa", 11.5, True),
+        ("• TP4056 HW-373: 3.5 / 7.0 / 3.5 mm (14.0mm span)", "#e2e8f0", 10, False),
         ("• GY-PCM5102 SCK -> GND routed on B.Cu", "#e2e8f0", 10, False),
-        ("• GY-PCM5102 XSMT <-> A3V3 routed (use 2 pins!)", "#e2e8f0", 10, False),
+        ("• Bridge XSMT(3)<->A3V3(5) directly on DAC board!", "#fde047", 10, False),
     ]
     yy = margin_y + 26
     for text, col, fsz, bold in info:
