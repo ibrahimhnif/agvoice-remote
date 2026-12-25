@@ -70,11 +70,13 @@ G-code siap pakai untuk kedua sisi sudah digenerate & diverifikasi (`0.000 mm` g
 
 ---
 
-## 4. Urutan Soldering v3 (Cuma 7 Via, 0 Jumper!)
+## 4. Urutan Soldering v3 (100% Ramah DIY CNC 2-Layer — Tanpa Plating Lubang!)
 
-1. **Solder 7 Via dulu** (5 via di jalur + 2 via GND di bawah perut `U3 TP4056` dan `U4 NS8002`): masukkan potongan kawat/kaki resistor (atau copper rivet `0.8–0.9 mm`), solder atas & bawah, lalu **potong super rata (*flush*)** terutama di 2 via bawah perut `TP4056` & `NS8002` biar IC duduk rata!
-2. **Solder semua SMD di Sisi ATAS (`F.Cu`)**: `U3 (TP4056)`, `U4 (NS8002)`, `Q1 (AO3401)`, `D1 (SS14 — garis K hadap ATAS!)`, plus resistor/kapasitor/LED `1206`.
-3. **Solder komponen Through-Hole** (semua lubang TH punya pad atas & bawah — pastikan solder kaki pin-pin yang nyambung ke jalur atas di sisi atas juga, atau alirkan timah tembus!):
+Semua pin **Through-Hole** (`ESP32-S3`, `GY-PCM5102`, `INMP441`, `SS12D00`, `BTN1–3`, `J_USBC`, `J_BAT`, `J_SPK`, `J_DAC`) dirancang **hanya tersambung di sisi BAWAH (`B.Cu`)**, semua **SMD** di sisi ATAS (`F.Cu`), dan **100% lubang Via berada di ruang terbuka di luar bodi semua komponen** (0 via di bawah IC/resistor/modul!):
+
+1. **Solder semua Via di ruang terbuka dulu** (pakai copper rivet `0.9 mm` atau potongan kaki resistor): masukkan kawat/rivet, solder atas & bawah, potong rata (*flush*). Karena semua via ada di ruang terbuka (gak ada yang ketutup IC/resistor/ESP32!), nyoldernya super gampang & cepat!
+2. **Solder semua SMD di Sisi ATAS (`F.Cu`)**: `U3 (TP4056)`, `U4 (NS8002)`, `Q1 (AO3401)`, `D1 (SS14 — garis K hadap ATAS!)`, plus resistor/kapasitor/LED `1206`. Semua IC duduk 100% rata tanpa ganjalan via!
+3. **Tancep semua komponen Through-Hole dari Sisi ATAS → balik → solder di Sisi BAWAH (`B.Cu`) SAJA!** *(Gak perlu ribet nyelipin ujung solder ke bawah ESP32/DAC/tombol!)*:
    - `SW_PWR`, `BTN1–3`, `U5 (INMP441)` langsung 6 pin, `U1 (ESP32-S3)`, `U2 (GY-PCM5102)`, `J_USBC`, `J_BAT`, `J_SPK`.
    - Sambung 2 kabel pendek (~8 mm) dari pad `L` & `G` di samping jack 3.5 mm `GY-PCM5102` → ke lubang `J_DAC (L / G)` untuk suplai audio ke amp speaker `NS8002`.
 4. **Firmware**: Langsung kompatibel 100% dengan env **`esp32s3_v21_pinheader`** (`MIC=4/5/6`, `DAC=8/9/10`, `BTN=11/12/13`, `BATT_ADC=1`), dan `GPIO2` udah terhubung ke pin `SD` (`SHUTDOWN`) `NS8002` buat fitur mute/unmute speaker dari software!

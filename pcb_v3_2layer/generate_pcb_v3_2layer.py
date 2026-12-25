@@ -100,8 +100,11 @@ modules: List[ModuleBox] = []
 
 
 def add_pad(ref: str, num: str, net: str, x: float, y: float, w: float, h: float,
-            shape: str = "oval", drill: float = 1.0, layer: str = "BOTH",
+            shape: str = "oval", drill: float = 1.0, layer: str = "B.Cu",
             label: str = "", is_via: bool = False, is_fine_pitch: bool = False) -> Pad:
+    """Default TH component pads to B.Cu ONLY (bottom-solderable on non-PTH DIY CNC 2-layer PCBs!).
+    Only open-space Vias use layer='BOTH' so you NEVER have to solder under ESP32/DAC/buttons!
+    """
     p = Pad(ref, num, net, round(x, 3), round(y, 3), round(w, 3), round(h, 3),
             shape, drill, layer, label or num, is_via, is_fine_pitch)
     pads.append(p)
@@ -138,12 +141,12 @@ def add_sop8(ref: str, title: str, cx: float, cy: float,
 # ===========================================================================
 MIC_CX, MIC_CY = -1.2, +41.4
 modules.append(ModuleBox("U5", "INMP441 Mic", MIC_CX - 6.8, MIC_CY - 6.4, MIC_CX + 6.8, MIC_CY + 6.4, "#0284c7", "TOP"))
-add_pad("U5", "SD",  "MIC_SD",  MIC_CX - 5.08, MIC_CY + 2.54, 1.65, 1.90, shape="oval", drill=1.0, layer="BOTH", label="SD")
-add_pad("U5", "GND", "GND",     MIC_CX - 5.08, MIC_CY,        1.65, 1.90, shape="oval", drill=1.0, layer="BOTH", label="GND")
-add_pad("U5", "VDD", "3V3",     MIC_CX - 5.08, MIC_CY - 2.54, 1.65, 1.90, shape="oval", drill=1.0, layer="BOTH", label="3V3")
-add_pad("U5", "LR",  "GND",     MIC_CX + 5.08, MIC_CY + 2.54, 1.65, 1.90, shape="oval", drill=1.0, layer="BOTH", label="L/R")
-add_pad("U5", "WS",  "MIC_WS",  MIC_CX + 5.08, MIC_CY,        1.65, 1.90, shape="oval", drill=1.0, layer="BOTH", label="WS")
-add_pad("U5", "SCK", "MIC_SCK", MIC_CX + 5.08, MIC_CY - 2.54, 1.65, 1.90, shape="oval", drill=1.0, layer="BOTH", label="SCK")
+add_pad("U5", "SD",  "MIC_SD",  MIC_CX - 5.08, MIC_CY + 2.54, 1.65, 1.90, shape="oval", drill=1.0, layer="B.Cu", label="SD")
+add_pad("U5", "GND", "GND",     MIC_CX - 5.08, MIC_CY,        1.65, 1.90, shape="oval", drill=1.0, layer="B.Cu", label="GND")
+add_pad("U5", "VDD", "3V3",     MIC_CX - 5.08, MIC_CY - 2.54, 1.65, 1.90, shape="oval", drill=1.0, layer="B.Cu", label="3V3")
+add_pad("U5", "LR",  "GND",     MIC_CX + 5.08, MIC_CY + 2.54, 1.65, 1.90, shape="oval", drill=1.0, layer="B.Cu", label="L/R")
+add_pad("U5", "WS",  "MIC_WS",  MIC_CX + 5.08, MIC_CY,        1.65, 1.90, shape="oval", drill=1.0, layer="B.Cu", label="WS")
+add_pad("U5", "SCK", "MIC_SCK", MIC_CX + 5.08, MIC_CY - 2.54, 1.65, 1.90, shape="oval", drill=1.0, layer="B.Cu", label="SCK")
 
 add_1206("R_B2",  "100K", +10.2, +42.4, "GND",    "BATT_ADC", vertical=False, lbl1="G",  lbl2="ADC")
 add_1206("R_B1",  "100K", +10.2, +38.4, "SYS_5V", "BATT_ADC", vertical=False, lbl1="5V", lbl2="ADC")
@@ -163,15 +166,15 @@ esp_bot_pins = [
 modules.append(ModuleBox("U1", "ESP32-S3 Super Mini (USB-C ->)",
                          ESP_CX - 11.2, ESP_CY - 8.9, ESP_CX + 11.2, ESP_CY + 8.9, "#1d6f42", "TOP"))
 for i, (pname, net) in enumerate(esp_top_pins):
-    add_pad("U1", pname, net, ESP_CX + (i - 4) * 2.54, ESP_TOP_Y, 1.65, 2.15, shape="oval", drill=1.0, layer="BOTH", label=pname)
+    add_pad("U1", pname, net, ESP_CX + (i - 4) * 2.54, ESP_TOP_Y, 1.65, 2.15, shape="oval", drill=1.0, layer="B.Cu", label=pname)
 for i, (pname, net) in enumerate(esp_bot_pins):
-    add_pad("U1", pname, net, ESP_CX + (i - 4) * 2.54, ESP_BOT_Y, 1.65, 2.15, shape="oval", drill=1.0, layer="BOTH", label=pname)
+    add_pad("U1", pname, net, ESP_CX + (i - 4) * 2.54, ESP_BOT_Y, 1.65, 2.15, shape="oval", drill=1.0, layer="B.Cu", label=pname)
 
 SW_X, SW_Y = -15.4, +23.8
 modules.append(ModuleBox("SW_PWR", "SS12D00", SW_X - 1.8, SW_Y - 4.2, SW_X + 1.8, SW_Y + 4.2, "#805ad5", "TOP"))
-add_pad("SW_PWR", "1", "SYS_5V",  SW_X, SW_Y + 2.54, 2.0, 1.65, shape="oval", drill=1.0, layer="BOTH", label="ON")
-add_pad("SW_PWR", "2", "SYS_RAW", SW_X, SW_Y,        2.0, 1.65, shape="oval", drill=1.0, layer="BOTH", label="COM")
-add_pad("SW_PWR", "3", "NC_SW",   SW_X, SW_Y - 2.54, 2.0, 1.65, shape="oval", drill=1.0, layer="BOTH", label="OFF")
+add_pad("SW_PWR", "1", "SYS_5V",  SW_X, SW_Y + 2.54, 2.0, 1.65, shape="oval", drill=1.0, layer="B.Cu", label="ON")
+add_pad("SW_PWR", "2", "SYS_RAW", SW_X, SW_Y,        2.0, 1.65, shape="oval", drill=1.0, layer="B.Cu", label="COM")
+add_pad("SW_PWR", "3", "NC_SW",   SW_X, SW_Y - 2.54, 2.0, 1.65, shape="oval", drill=1.0, layer="B.Cu", label="OFF")
 
 D1_X, D1_Y = -14.8, +4.4
 modules.append(ModuleBox("D1", "SS14", D1_X - 1.4, D1_Y - 2.8, D1_X + 1.4, D1_Y + 2.8, "#c53030", "TOP"))
@@ -189,10 +192,10 @@ add_1206("R_G", "10K", -12.6, -2.0, "VBUS", "GND", vertical=False, lbl1="G", lbl
 
 def add_tactile(ref: str, title: str, cx: float, cy: float, sig_net: str, color: str) -> None:
     modules.append(ModuleBox(ref, title, cx - 3.0, cy - 3.0, cx + 3.0, cy + 3.0, color, "TOP"))
-    add_pad(ref, "1", sig_net, cx - 3.25, cy + 2.25, 1.70, 1.70, shape="circle", drill=1.0, layer="BOTH", label="S")
-    add_pad(ref, "2", sig_net, cx + 3.25, cy + 2.25, 1.70, 1.70, shape="circle", drill=1.0, layer="BOTH", label="S")
-    add_pad(ref, "3", "GND",   cx - 3.25, cy - 2.25, 1.70, 1.70, shape="circle", drill=1.0, layer="BOTH", label="G")
-    add_pad(ref, "4", "GND",   cx + 3.25, cy - 2.25, 1.70, 1.70, shape="circle", drill=1.0, layer="BOTH", label="G")
+    add_pad(ref, "1", sig_net, cx - 3.25, cy + 2.25, 1.70, 1.70, shape="circle", drill=1.0, layer="B.Cu", label="S")
+    add_pad(ref, "2", sig_net, cx + 3.25, cy + 2.25, 1.70, 1.70, shape="circle", drill=1.0, layer="B.Cu", label="S")
+    add_pad(ref, "3", "GND",   cx - 3.25, cy - 2.25, 1.70, 1.70, shape="circle", drill=1.0, layer="B.Cu", label="G")
+    add_pad(ref, "4", "GND",   cx + 3.25, cy - 2.25, 1.70, 1.70, shape="circle", drill=1.0, layer="B.Cu", label="G")
 
 
 add_tactile("BTN1", "PTT",  +3.2, +4.4, "BTN_PTT",    "#dd6b20")
@@ -206,10 +209,10 @@ dac_pins = [
 ]
 modules.append(ModuleBox("U2", "GY-PCM5102 (<- 3.5mm)", -17.4, -41.5, -1.6, DAC_Y + 2.0, "#6b46c1", "TOP"))
 for i, (num, net, lbl) in enumerate(dac_pins):
-    add_pad("U2", num, net, -15.4 + i * 2.54, DAC_Y, 1.65, 2.15, shape="oval", drill=1.0, layer="BOTH", label=lbl)
+    add_pad("U2", num, net, -15.4 + i * 2.54, DAC_Y, 1.65, 2.15, shape="oval", drill=1.0, layer="B.Cu", label=lbl)
 
-add_pad("J_DAC", "L", "DAC_L", -0.4, -25.4, 1.70, 1.70, shape="circle", drill=1.0, layer="BOTH", label="L")
-add_pad("J_DAC", "G", "GND",   -0.4, -28.4, 1.70, 1.70, shape="circle", drill=1.0, layer="BOTH", label="G")
+add_pad("J_DAC", "L", "DAC_L", -0.4, -25.4, 1.70, 1.70, shape="circle", drill=1.0, layer="B.Cu", label="L")
+add_pad("J_DAC", "G", "GND",   -0.4, -28.4, 1.70, 1.70, shape="circle", drill=1.0, layer="B.Cu", label="G")
 
 add_sop8(
     "U4", "NS8002", +9.4, -21.8,
@@ -217,8 +220,6 @@ add_sop8(
     right_nets=[("SPK_P", "VO2"), ("GND", "GND"), ("SYS_5V", "VDD"), ("SPK_N", "VO1")],
     color="#805ad5",
 )
-# Belly thermal GND via under NS8002
-add_pad("VIA", "AMPG", "GND", +9.4, -21.8, 1.60, 1.60, shape="circle", drill=0.80, layer="BOTH", label="VA", is_via=True)
 
 add_1206("R_SD",  "10K",   +3.6, -16.8, "GND",    "AMP_SD",  vertical=False, lbl1="G",  lbl2="SD")
 add_1206("C_BYP", "1uF",   +3.0, -21.8, "GND",    "AMP_BYP", vertical=False, color="#d69e2e", lbl1="-", lbl2="B")
@@ -227,8 +228,8 @@ add_1206("R_IN",  "20K",   +5.4, -29.0, "AMP_AC", "AMP_IN",  vertical=False, lbl
 add_1206("R_F",   "20K",  +10.8, -29.0, "AMP_IN", "SPK_N",   vertical=False, lbl1="-I", lbl2="O1")
 add_1206("C_AMP", "10uF", +15.8, -21.2, "SYS_5V", "GND",     vertical=True,  color="#d69e2e", lbl1="+", lbl2="-")
 
-add_pad("J_SPK", "1", "SPK_P", +15.8, -26.4, 1.80, 1.80, shape="circle", drill=1.0, layer="BOTH", label="SPK+")
-add_pad("J_SPK", "2", "SPK_N", +15.8, -29.0, 1.80, 1.80, shape="circle", drill=1.0, layer="BOTH", label="SPK-")
+add_pad("J_SPK", "1", "SPK_P", +15.8, -26.4, 1.80, 1.80, shape="circle", drill=1.0, layer="B.Cu", label="SPK+")
+add_pad("J_SPK", "2", "SPK_N", +15.8, -29.0, 1.80, 1.80, shape="circle", drill=1.0, layer="B.Cu", label="SPK-")
 
 add_sop8(
     "U3", "TP4056", +9.2, -39.2,
@@ -236,8 +237,6 @@ add_sop8(
     right_nets=[("VBUS", "CE"), ("CHG_LED", "CHG"), ("FULL_LED", "STD"), ("VBAT", "BAT")],
     color="#d97706",
 )
-# Belly thermal GND via under TP4056
-add_pad("VIA", "TPG", "GND", +9.2, -39.2, 1.60, 1.60, shape="circle", drill=0.80, layer="BOTH", label="VG", is_via=True)
 
 add_1206("R_PROG",   "2.0K",  +2.4, -38.3, "GND",      "CHG_PROG", vertical=False, lbl1="G", lbl2="P")
 add_1206("C_VBUS",   "10uF",  +2.4, -41.8, "GND",      "VBUS",     vertical=False, color="#d69e2e", lbl1="-", lbl2="+")
@@ -247,10 +246,10 @@ add_1206("R_L1",     "1K",   +11.2, -33.2, "VBUS",     "L1_MID",   vertical=Fals
 add_1206("LED_CHRG", "RED",  +15.6, -36.0, "L1_MID",   "CHG_LED",  vertical=True,  color="#e53e3e", lbl1="+", lbl2="-")
 add_1206("LED_FULL", "GRN",  +15.6, -41.4, "FULL_LED", "L2_MID",   vertical=True,  color="#38a169", lbl1="-", lbl2="+")
 
-add_pad("J_USBC", "1", "VBUS", +3.6, -45.8, 1.95, 2.15, shape="oval", drill=1.0, layer="BOTH", label="VBUS")
-add_pad("J_USBC", "2", "GND",  +6.4, -45.8, 1.95, 2.15, shape="oval", drill=1.0, layer="BOTH", label="GND")
-add_pad("J_BAT",  "1", "VBAT", +12.0, -45.8, 1.95, 2.15, shape="oval", drill=1.0, layer="BOTH", label="BAT+")
-add_pad("J_BAT",  "2", "GND",  +14.8, -45.8, 1.95, 2.15, shape="oval", drill=1.0, layer="BOTH", label="BAT-")
+add_pad("J_USBC", "1", "VBUS", +3.6, -45.8, 1.95, 2.15, shape="oval", drill=1.0, layer="B.Cu", label="VBUS")
+add_pad("J_USBC", "2", "GND",  +6.4, -45.8, 1.95, 2.15, shape="oval", drill=1.0, layer="B.Cu", label="GND")
+add_pad("J_BAT",  "1", "VBAT", +12.0, -45.8, 1.95, 2.15, shape="oval", drill=1.0, layer="B.Cu", label="BAT+")
+add_pad("J_BAT",  "2", "GND",  +14.8, -45.8, 1.95, 2.15, shape="oval", drill=1.0, layer="B.Cu", label="BAT-")
 
 
 # ===========================================================================
@@ -336,6 +335,25 @@ def run_drc() -> Tuple[List[str], Dict[str, float]]:
                 d = gi.distance(mg)
                 if d < 0.45:
                     errors.append(f"[{layer}] Mount hole {mh_name} clr {d:.3f}mm < 0.45mm: {di}")
+
+        # Opposite-layer drill hole check (ensure F.Cu tracks never get cut by B.Cu-only TH drills!)
+        for p in pads:
+            if p.drill > 0 and p.layer not in (layer, "BOTH"):
+                dg = Point(p.x, p.y).buffer(p.drill / 2.0, quad_segs=10)
+                for _, di, gi in items:
+                    d = gi.distance(dg)
+                    if d < 0.25:
+                        errors.append(f"[{layer}] Drill hole {p.ref}.{p.num} clr {d:.3f}mm < 0.25mm: {di}")
+
+    # Strict DIY CNC 2-Layer Via Courtyard Check: NO via allowed under ANY component body!
+    for p in pads:
+        if not p.is_via:
+            continue
+        vg = pad_polygon(p)
+        for m in modules:
+            mg = box(m.x0, m.y0, m.x1, m.y1)
+            if vg.intersects(mg):
+                errors.append(f"[VIA COURTYARD] Via {p.ref}.{p.num}({p.net}) at ({p.x},{p.y}) overlaps component {m.ref} ({m.title})!")
 
     by_net_nodes: Dict[str, List[Tuple[str, str, object]]] = defaultdict(list)
     for p in pads:
@@ -631,13 +649,20 @@ def write_preview_svg(path: Path, min_clr: Dict[str, float]) -> None:
 
 def main() -> None:
     outline_poly = Polygon(rounded_rect_points(PCB_W, PCB_L, PCB_R))
-    # Pre-placed belly GND fanouts under TP4056 & NS8002 + CE fanout on TP4056
+    # Flat F.Cu escape stubs through SOP-8 bellies to OPEN SPACE outside IC bodies (0 vias under ICs!)
+    # - U3 (TP4056) Pin 1 & 3 (GND) escape straight DOWN out of U3 belly directly to C_VBAT.1 (GND) at (+7.15, -43.6)!
+    # - U4 (NS8002) Pin 7 (GND) escapes straight UP out of U4 belly to open space (+9.4, -17.2) -> routed cleanly!
+    # - U3.8 (CE=VBUS) escapes straight UP to R_L1.1 (VBUS) at (+9.55, -33.2)!
     pre_tracks = [
-        RouterTrack("GND", "F.Cu", [(+6.45, -37.295), (+8.4, -37.295), (+9.2, -39.2)], SIG_W),
-        RouterTrack("GND", "F.Cu", [(+6.45, -39.835), (+9.2, -39.835), (+9.2, -39.2)], SIG_W),
-        RouterTrack("GND", "F.Cu", [(+12.15, -21.165), (+10.3, -21.165), (+9.4, -21.8)], SIG_W),
+        RouterTrack("GND", "F.Cu", [(+6.45, -37.295), (+9.2, -37.295), (+9.2, -41.6), (+7.15, -43.6)], SIG_W),
+        RouterTrack("GND", "F.Cu", [(+6.45, -39.835), (+9.2, -39.835)], SIG_W),
+        RouterTrack("GND", "F.Cu", [(+12.15, -21.165), (+9.4, -21.165), (+9.4, -17.2)], SIG_W),
         RouterTrack("VBUS", "F.Cu", [(+11.95, -37.295), (+11.95, -35.6), (+9.55, -35.6), (+9.55, -33.2)], SIG_W),
     ]
+    # Note: U4.7 now has a virtual pad anchor at (+9.4, -17.2) in open space? Better: connect U4.7 all the way across top to R_SD.1 (GND) or keep open-space via!
+    # Check straight open-space GND via at (+9.4, -16.8) (between BTN3 bottom -10.8 and U4 top -19.2 — 100% OPEN SPACE!)
+    add_pad("VIA", "AMPG", "GND", +9.4, -16.2, VIA_OD, VIA_OD, shape="circle", drill=VIA_DRILL, layer="BOTH", label="VA", is_via=True)
+    pre_tracks[2] = RouterTrack("GND", "F.Cu", [(+12.15, -21.165), (+9.4, -21.165), (+9.4, -16.2)], SIG_W)
     skip_keys = {("U3", "1"), ("U3", "3"), ("U3", "8"), ("U4", "7")}
 
     r_pads = [
@@ -645,14 +670,17 @@ def main() -> None:
         for p in pads
     ]
     mh_list = [(mx, my, md) for _, mx, my, md in MOUNT_HOLES]
+    # Keep ALL vias strictly outside EVERY component body courtyard (100% accessible for DIY soldering!)
+    via_keepouts = [box(m.x0, m.y0, m.x1, m.y1) for m in modules]
 
-    print("Running ProOctilinearRouter (Heading-Aware 2-Layer A* + 45° Shapely Smoother)...")
+    print("Running ProOctilinearRouter (Heading-Aware 2-Layer A* + Via Courtyard Keepouts + 45° Smoother)...")
     routed, new_vias = route_2layer_pcb(
         outline_poly=outline_poly,
         pads=r_pads,
         mount_holes=mh_list,
         pre_tracks=pre_tracks,
         skip_pad_keys=skip_keys,
+        via_keepouts=via_keepouts,
         cfg=RouterConfig(
             grid_step_mm=0.25,
             signal_width_mm=SIG_W,
@@ -660,6 +688,7 @@ def main() -> None:
             min_clearance_mm=0.30,
             via_od_mm=VIA_OD,
             via_drill_mm=VIA_DRILL,
+            via_penalty=140.0,
         ),
     )
 
